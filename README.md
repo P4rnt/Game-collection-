@@ -1,79 +1,31 @@
-# 🎮 Game Collection
+# PLAYFORGE — Game Collection
 
-All small games we build will be collected here — **category-wise**.
+A category-first home for the small original games we build. The collection website is designed to make discovery quick: browse by mood, search, and launch a game without an account or download.
 
-## 📁 Structure
-
-```
-Game-collection-/
-├── index.html                  # Collection homepage (all games list)
-├── style.css
-├── app.js
-├── games/
-│   ├── space-shooter/
-│   │   └── starfang/           # ⭐ Starfang - Retro Pixel Space Shooter
-│   │       ├── index.html
-│   │       ├── style.css
-│   │       ├── game.js
-│   │       └── README.md
-│   ├── arcade/                 # (future)
-│   ├── puzzle/                 # (future)
-│   └── action/                 # (future)
-└── assets/                     # shared images / sounds
-```
-
-## 🎯 Categories
-
-| Category | Folder | Games |
-|----------|--------|-------|
-| 🚀 Space Shooter | `games/space-shooter/` | Starfang |
-| 🕹️ Arcade | `games/arcade/` | — coming soon |
-| 🧩 Puzzle | `games/puzzle/` | — coming soon |
-| ⚔️ Action | `games/action/` | — coming soon |
-
-## ▶️ How to Play
-
-Open `index.html` in browser, or serve with any static server:
+## Preview locally
 
 ```bash
-npx serve .
-# or
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 0.0.0.0
 ```
 
-Then open http://localhost:8000
+Open `http://localhost:8000`. This is a static site; no build step is needed.
 
-## ➕ Add a New Game
+## Website
 
-1. Create folder: `games/<category>/<game-name>/`
-2. Add `index.html`, `style.css`, `game.js` (or single `index.html`)
-3. Add entry in root `index.html` + `app.js` games list
-4. Update this README table
+- `index.html` — landing page, navigation, category discovery, game library and About/manifesto.
+- `style.css` — Playforge design system, responsive layout, CSS-built portal and game/category art, reduced-motion support.
+- `app.js` — collection data, category filters, search, keyboard shortcut and mobile navigation.
 
----
+## Add a game when ready
 
-## ⭐ Starfang — Review & Improvements
+1. Put the game in `games/<category>/<slug>/` with an `index.html` entry point.
+2. Add its metadata to `GAMES` in `app.js`.
+3. Update the category counts/labels in `index.html` as the library grows.
 
-Original link: https://01a28a54-c8db-71cd-8bfc-9457c1095f9a.arena.site/
+Supported category keys in this first version: `space-shooter`, `arcade`, `puzzle`, and `action`.
 
-### Jo sudhar ki zarurat thi (Issues found in typical version):
-1. **Sirf keyboard control** — mobile par khelna mushkil tha. → Touch joystick + auto-fire add kiya.
-2. **Ek hi enemy type** — bore ho jata tha. → 4 enemy types + Boss add kiye.
-3. **No power-ups** — → Rapid Fire, Triple Shot, Shield, Life add kiye.
-4. **Sound nahi tha** — → WebAudio se retro sound effects (shoot, explosion, power-up).
-5. **Particles / juice nahi** — → Explosion particles, screen shake, starfield parallax.
-6. **Score / lives / level system weak** — → Proper HUD, wave system, high score (localStorage).
-7. **Pause / Game Over screen nahi** — → Start, Pause, Game Over screens add kiye.
-8. **Performance** — object pooling, delta-time, requestAnimationFrame use kiya.
+## Current library
 
-### Improved version mein kya hai:
-- ✅ Canvas 60 FPS, delta-time based movement
-- ✅ 4 enemy types: Drone, Speeder, Tank, Gunner + Boss every 5 waves
-- ✅ Power-ups: Rapid, Triple, Shield, +Life
-- ✅ Mobile touch controls (virtual joystick + fire button)
-- ✅ Retro pixel art style, neon glow
-- ✅ Sound on/off toggle, mute with `M`
-- ✅ High score save, level progression
-- ✅ Pause with `P` / Esc
-
-Play: `games/space-shooter/starfang/index.html`
+| Game | Category | Location |
+|---|---|---|
+| Starfang | Space shooter | `games/space-shooter/starfang/` |

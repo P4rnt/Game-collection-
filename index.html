@@ -1,46 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game Collection — Play All Games</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="Enter the arena. Discover and play handcrafted indie games across action, arcade, puzzle and space shooter worlds.">
+  <title>PLAYFORGE — Find your next world</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <div class="hero-inner">
-    <div class="logo">🎮</div>
-    <h1>Game <span>Collection</span></h1>
-    <p>All our small games — category wise. Pick one and play!</p>
-    <div class="search-wrap">
-      <input id="search" type="text" placeholder="🔍 Search game... (e.g. space, shooter)">
-      <select id="categoryFilter">
-        <option value="all">All Categories</option>
-        <option value="space-shooter">🚀 Space Shooter</option>
-        <option value="arcade">🕹️ Arcade</option>
-        <option value="puzzle">🧩 Puzzle</option>
-        <option value="action">⚔️ Action</option>
-      </select>
-    </div>
-    <div class="stats">
-      <span id="totalGames">1 Game</span>
-      <span>•</span>
-      <span>4 Categories</span>
-      <span>•</span>
-      <span>100% Free to Play</span>
-    </div>
-  </div>
-</header>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar" id="top">
+    <a href="#top" class="brand" aria-label="Playforge home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32L27 23l13 17H8l13-17L8 8Z" fill="currentColor"/><path d="M19 8h10L18 23l11 17H19L30 23 19 8Z" fill="#10131a"/></svg>
+      <span>PLAY<span class="brand-light">FORGE</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a class="nav-link active" href="#discover">Discover</a>
+      <a class="nav-link" href="#categories">Categories</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-cta" href="#games">Find a game <span>↗</span></a>
+    </nav>
+  </header>
 
-<main>
-  <section id="gamesGrid" class="grid"></section>
-  <p id="noResult" class="no-result" hidden>No game found. Try another search.</p>
-</main>
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT ADVENTURE STARTS HERE</div>
+        <h1>LESS SCROLLING.<br><span class="headline-accent">MORE PLAYING.</span></h1>
+        <p class="hero-copy">A handpicked universe of games made for the joy of playing. Find your mood, pick your world, jump straight in.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#games">Explore the games <span>↓</span></a><a class="text-link" href="#about">What is Playforge? <span>↗</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><i>✦</i><i>◈</i><i>✷</i></div><span>Small games. Big energy.</span><span class="proof-divider"></span><span class="proof-open"><b></b> Always free to play</span></div>
+      </div>
+      <div class="hero-stage" aria-label="Illustration of a game portal">
+        <div class="stage-label label-top"><span>PF / 001</span><span>PORTAL ONLINE</span></div>
+        <div class="portal-wrap" id="portal">
+          <div class="portal-ring ring-back"></div><div class="portal-ring ring-mid"></div><div class="portal-core">
+            <div class="portal-sun"></div><div class="portal-mountain mountain-back"></div><div class="portal-mountain mountain-front"></div><div class="portal-floor"></div>
+            <span class="portal-star star-a">✦</span><span class="portal-star star-b">✧</span><span class="portal-star star-c">✦</span>
+          </div>
+          <div class="orbit-chip chip-one">✦ &nbsp; PLAY</div><div class="orbit-chip chip-two">01 / 04</div>
+          <div class="float-cube cube-one">✳</div><div class="float-cube cube-two">◈</div>
+        </div>
+        <div class="stage-label label-bottom"><span>NO DOWNLOAD REQUIRED</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </div>
+      <div class="hero-bottomline"><span>INDEPENDENT GAMES</span><span class="line"></span><span>BUILT FOR THE LOVE OF PLAY</span><span class="line"></span><span>EST. 2026</span></div>
+    </section>
 
-<footer>
-  <p>Built with ❤️ — Add new games in <code>games/&lt;category&gt;/&lt;game&gt;/</code> folder</p>
-</footer>
+    <section class="ticker" aria-label="Play your way"><div class="ticker-track"><span>FIND YOUR NEXT WORLD</span><b>✳</b><span>MADE TO BE PLAYED</span><b>✳</b><span>NO GATEKEEPING</span><b>✳</b><span>FIND YOUR NEXT WORLD</span><b>✳</b><span>MADE TO BE PLAYED</span><b>✳</b><span>NO GATEKEEPING</span><b>✳</b></div></section>
 
-<script src="app.js"></script>
+    <section class="section library" id="games">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-mark">01</span> THE PLAYGROUND</div><h2>Pick your <span>next world.</span></h2><p class="section-copy">No endless menus. Just choose what feels good and get right into it.</p></div><div class="library-count"><strong id="totalGames">01</strong><span>GAME<br>IN THE ARSENAL</span></div></div>
+      <div class="library-tools"><div class="category-tabs" id="categoryTabs" role="group" aria-label="Filter games by category"><button class="filter-chip selected" data-category="all">All games <span>01</span></button><button class="filter-chip" data-category="space-shooter">Space shooter <span>01</span></button><button class="filter-chip" data-category="arcade">Arcade <span>00</span></button><button class="filter-chip" data-category="puzzle">Puzzle <span>00</span></button><button class="filter-chip" data-category="action">Action <span>00</span></button></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find your game" aria-label="Search games"><kbd>/</kbd></label></div>
+      <div class="games-grid" id="gamesGrid"></div>
+      <div class="empty-state" id="noResult" hidden><span>◌</span><h3>No worlds found.</h3><p>Try another search or choose a different category.</p></div>
+      <div class="future-note"><span class="future-symbol">＋</span><div><strong>More worlds are being forged.</strong><p>New games arrive here as they’re ready to play.</p></div><span class="future-status"><i></i> IN DEVELOPMENT</span></div>
+    </section>
+
+    <section class="categories-section" id="categories">
+      <div class="categories-inner"><div class="eyebrow"><span class="eyebrow-mark">02</span> CHOOSE YOUR MOOD</div><div class="categories-title-row"><h2>Different moods.<br><span>Different worlds.</span></h2><p>Fast reflexes, curious minds, or a quick break between everything else. There’s a corner of the collection for your kind of play.</p></div>
+        <div class="category-grid">
+          <a class="category-card cat-space" href="#games" data-jump-category="space-shooter"><span class="cat-number">01 / SHOOTER</span><div class="cat-art space-art"><span class="planet planet-large"></span><span class="planet planet-small"></span><span class="ship-art">▲</span><span class="shooting-star"></span></div><div class="cat-info"><div><h3>Space shooter</h3><p>Outrun the impossible.</p></div><span class="cat-arrow">↗</span></div></a>
+          <a class="category-card cat-arcade" href="#games" data-jump-category="arcade"><span class="cat-number">02 / ARCADE</span><div class="cat-art arcade-art"><span class="arcade-sun">✳</span><span class="arcade-bar bar-one"></span><span class="arcade-bar bar-two"></span><span class="arcade-bar bar-three"></span><span class="arcade-ball"></span></div><div class="cat-info"><div><h3>Arcade</h3><p>One more round. Always.</p></div><span class="cat-arrow">↗</span></div></a>
+          <a class="category-card cat-puzzle" href="#games" data-jump-category="puzzle"><span class="cat-number">03 / PUZZLE</span><div class="cat-art puzzle-art"><span class="puzzle-piece piece-one">✦</span><span class="puzzle-piece piece-two">◈</span><span class="puzzle-piece piece-three">✧</span><span class="puzzle-orbit"></span></div><div class="cat-info"><div><h3>Puzzle</h3><p>Give your brain a playground.</p></div><span class="cat-arrow">↗</span></div></a>
+          <a class="category-card cat-action" href="#games" data-jump-category="action"><span class="cat-number">04 / ACTION</span><div class="cat-art action-art"><span class="action-burst">✳</span><span class="action-slash"></span><span class="action-orb">●</span></div><div class="cat-info"><div><h3>Action</h3><p>All gas. No waiting.</p></div><span class="cat-arrow">↗</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="about"><div class="manifesto-glow"></div><div class="manifesto-inner"><div class="eyebrow"><span class="eyebrow-mark">03</span> WHY WE PLAY</div><div class="manifesto-layout"><h2>Games aren’t<br>just a way to <em>pass time.</em></h2><div class="manifesto-copy"><p>They’re the tiny worlds we escape to, the impossible scores we chase, the “one last try” that turns into an hour.</p><p><strong>Playforge is a home for those moments.</strong> A growing collection of small, original games—easy to find, simple to start, and made with care. No downloads. No pressure. Just play.</p><a href="#games" class="manifesto-link">Find your moment <span>↗</span></a></div></div><div class="manifesto-bottom"><span>MADE FOR THE PLAYER</span><span class="manifesto-symbol">✳</span><span>BUILT ONE GAME AT A TIME</span></div></div></section>
+
+    <section class="final-cta"><div class="cta-star">✳</div><div class="eyebrow">YOUR NEXT “ONE MORE ROUND”</div><h2>Ready when <span>you are.</span></h2><a class="button button-primary" href="#games">Enter the playground <span>↑</span></a><p>No installs. No sign-up. Just hit play.</p></section>
+  </main>
+
+  <footer class="footer"><a href="#top" class="brand footer-brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32L27 23l13 17H8l13-17L8 8Z" fill="currentColor"/><path d="M19 8h10L18 23l11 17H19L30 23 19 8Z" fill="#10131a"/></svg><span>PLAY<span class="brand-light">FORGE</span></span></a><span class="footer-motto">A little escape, whenever you need one.</span><div class="footer-links"><a href="#about">About</a><a href="#categories">Categories</a><a href="#top">Back to top ↑</a></div><span class="copyright">© 2026 PLAYFORGE</span></footer>
+  <script src="app.js"></script>
 </body>
 </html>
