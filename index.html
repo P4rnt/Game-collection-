@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Collection — Play All Games</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="logo">🎮</div>
+    <h1>Game <span>Collection</span></h1>
+    <p>All our small games — category wise. Pick one and play!</p>
+    <div class="search-wrap">
+      <input id="search" type="text" placeholder="🔍 Search game... (e.g. space, shooter)">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="space-shooter">🚀 Space Shooter</option>
+        <option value="arcade">🕹️ Arcade</option>
+        <option value="puzzle">🧩 Puzzle</option>
+        <option value="action">⚔️ Action</option>
+      </select>
+    </div>
+    <div class="stats">
+      <span id="totalGames">1 Game</span>
+      <span>•</span>
+      <span>4 Categories</span>
+      <span>•</span>
+      <span>100% Free to Play</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="gamesGrid" class="grid"></section>
+  <p id="noResult" class="no-result" hidden>No game found. Try another search.</p>
+</main>
+
+<footer>
+  <p>Built with ❤️ — Add new games in <code>games/&lt;category&gt;/&lt;game&gt;/</code> folder</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

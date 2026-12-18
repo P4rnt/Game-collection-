@@ -1,0 +1,33 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050510;color:#e8e8f0;font-family:'Courier New',monospace;min-height:100vh;display:flex;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:840px}
+header{text-align:center;margin-bottom:12px}
+header h1{font-size:28px;letter-spacing:4px;color:#00ffcc;text-shadow:0 0 12px #00ffcc,0 0 30px #00ffcc88}
+.sub{color:#8a8aa3;font-size:13px;letter-spacing:2px;margin:4px 0 10px}
+.hud{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;background:#0f0f24;border:1px solid #222244;border-radius:10px;padding:8px 12px;font-size:14px}
+.hud b{color:#00ffcc}
+.hud button{background:#1a1a35;border:1px solid #333366;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:15px}
+.hud button:hover{border-color:#00ffcc}
+.game-area{position:relative;background:#000;border:2px solid #00ffcc;border-radius:12px;overflow:hidden;box-shadow:0 0 30px rgba(0,255,204,.25)}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#000}
+.overlay{position:absolute;inset:0;background:rgba(0,0,10,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;z-index:10}
+.overlay.hidden{display:none}
+.overlay h2{font-size:36px;color:#00ffcc;text-shadow:0 0 16px #00ffcc;letter-spacing:3px}
+.controls-hint{color:#8a8aa3;font-size:13px;line-height:1.6}
+.big-btn{background:#00ffcc;color:#000;font-family:inherit;font-weight:700;font-size:20px;padding:14px 36px;border:none;border-radius:10px;cursor:pointer;letter-spacing:2px;box-shadow:0 0 20px rgba(0,255,204,.5);transition:transform .1s}
+.big-btn:hover{transform:scale(1.05)}
+.power-hint{font-size:12px;color:#8a8aa3}
+.p-rapid{color:#ffcc00}.p-triple{color:#ff2a6d}.p-shield{color:#00ccff}.p-life{color:#00ff88}
+.new-high{color:#ffcc00;font-size:18px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.4}}
+footer{text-align:center;margin-top:12px;font-size:13px;color:#8a8aa3}
+footer a{color:#00ffcc;text-decoration:none}
+footer span{margin:0 6px}
+/* Touch */
+.touch-controls{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:flex-end;padding:16px;z-index:5;pointer-events:none}
+.touch-controls.hidden{display:none}
+.joystick{width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(0,255,204,.4);position:relative;pointer-events:auto;touch-action:none}
+.stick{width:48px;height:48px;border-radius:50%;background:rgba(0,255,204,.6);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.fire-btn{width:90px;height:90px;border-radius:50%;background:rgba(255,42,109,.5);border:2px solid #ff2a6d;color:#fff;font-weight:700;font-family:inherit;pointer-events:auto;touch-action:none}
+.fire-btn:active{background:#ff2a6d}
+@media(max-width:600px){header h1{font-size:20px}.hud{font-size:12px;gap:8px}}

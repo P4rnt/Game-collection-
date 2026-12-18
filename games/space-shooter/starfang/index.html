@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>STARFANG — Retro Pixel Space Shooter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⭐ STARFANG ⭐</h1>
+    <p class="sub">Retro Pixel Space Shooter</p>
+    <div class="hud">
+      <span>Score: <b id="score">0</b></span>
+      <span>High: <b id="high">0</b></span>
+      <span>Lives: <b id="lives">❤️❤️❤️</b></span>
+      <span>Wave: <b id="wave">1</b></span>
+      <button id="soundBtn" title="Sound on/off (M)">🔊</button>
+      <button id="pauseBtn" title="Pause (P)">⏸</button>
+    </div>
+  </header>
+
+  <div class="game-area">
+    <canvas id="game" width="800" height="600"></canvas>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="overlay">
+      <h2>🚀 STARFANG</h2>
+      <p>Press <b>SPACE</b> or tap <b>START</b> to play</p>
+      <p class="controls-hint">Move: WASD / Arrows &nbsp;•&nbsp; Shoot: Space &nbsp;•&nbsp; Pause: P &nbsp;•&nbsp; Mute: M</p>
+      <p class="controls-hint">📱 Mobile: left joystick to move, FIRE button to shoot</p>
+      <button id="startBtn" class="big-btn">▶ START</button>
+      <p class="power-hint">Power-ups: <span class="p-rapid">R=Rapid</span> <span class="p-triple">T=Triple</span> <span class="p-shield">S=Shield</span> <span class="p-life">+=Life</span></p>
+    </div>
+
+    <!-- Pause -->
+    <div id="pauseScreen" class="overlay hidden">
+      <h2>⏸ PAUSED</h2>
+      <p>Press P or tap Resume</p>
+      <button id="resumeBtn" class="big-btn">▶ RESUME</button>
+    </div>
+
+    <!-- Game Over -->
+    <div id="overScreen" class="overlay hidden">
+      <h2>💥 GAME OVER</h2>
+      <p>Score: <b id="finalScore">0</b> &nbsp;•&nbsp; Wave: <b id="finalWave">1</b></p>
+      <p id="newHigh" class="new-high hidden">🏆 NEW HIGH SCORE!</p>
+      <button id="retryBtn" class="big-btn">↻ PLAY AGAIN</button>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div id="touchControls" class="touch-controls hidden">
+      <div id="joystick" class="joystick"><div id="stick" class="stick"></div></div>
+      <button id="fireBtn" class="fire-btn">FIRE</button>
+    </div>
+  </div>
+
+  <footer>
+    <a href="../../../index.html">← Back to Collection</a>
+    <span>•</span>
+    <span>Starfang v2.0 — Improved Edition</span>
+  </footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
