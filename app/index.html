@@ -504,7 +504,7 @@
   <div class="section-intro">
     <p class="eyebrow">YOUR DATA · YOUR PHONE</p>
     <h2>Settings</h2>
-    <p class="muted">No login, no cloud, no tracking. Registered users list is stored only on this device.</p>
+    <p class="muted">No login, no cloud, no tracking. All profiles and study records are stored in this phone's private IndexedDB database.</p><p id="storageStatus" class="muted" role="status">Opening private local database…</p>
   </div>
   <div class="settings-grid">
     <section class="panel">
@@ -540,7 +540,7 @@
     </section>
     <section class="panel">
       <div class="panel-head"><h3>Backup &amp; restore</h3></div>
-      <p class="muted">JSON backup = profile, timetable, chapters, tests, doubts, mood, tasks. Save it before clearing browser data.</p>
+      <p class="muted">JSON backup includes your profile, timetable, chapters, tests, doubts, mood, tasks and attendance. Save it before clearing app data.</p>
       <div class="pill-row" style="margin-top:8px">
         <button id="exportBtn" class="link-pill green">⬇ Download backup</button>
         <label class="link-pill soft" style="margin:0">⬆ Restore<input id="importFile" type="file" accept="application/json,.json" style="display:none"></label>
@@ -549,7 +549,7 @@
     </section>
     <section class="panel danger-panel">
       <div class="panel-head"><h3>Delete local data</h3></div>
-      <p class="muted">Permanently clears this user's data from this browser. Export a backup first.</p>
+      <p class="muted">Permanently clears this user's private local database records from this device. Export a backup first.</p>
       <button id="resetBtn" class="button button-danger full" style="margin-top:8px">Delete all local data</button>
     </section>
   </div>
@@ -586,6 +586,7 @@
 </dialog>
 
 <div id="toast" role="status"></div>
+<script src="./storage.js"></script>
 <script src="./data.js"></script>
 <script src="./app.js"></script>
 </body>
