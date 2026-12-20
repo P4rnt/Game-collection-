@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check app.js
+      - run: node --check app.js\n      - run: test -s sw.js && test -s README.md && test -s icon.svg
       - run: test -s index.html && test -s styles.css && test -s manifest.webmanifest && test -s schema.sql
   deploy:
     if: ${{ vars.CF_DEPLOY_ENABLED == 'true' }}
