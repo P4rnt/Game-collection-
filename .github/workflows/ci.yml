@@ -13,9 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --check app.js
+      - run: node --check app.js && node --check data.js
       - run: test -s sw.js && test -s README.md && test -s icon.svg
       - run: test -s index.html && test -s styles.css && test -s manifest.webmanifest && test -s schema.sql
+      - run: test -s icon-192.png && test -s icon-512.png
+      - run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('manifest ok')"
   deploy:
     if: ${{ vars.CF_DEPLOY_ENABLED == 'true' }}
     needs: validate
