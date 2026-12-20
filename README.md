@@ -5,7 +5,8 @@ A mobile-first, installable, offline-capable study planner. The app is deliberat
 ## Included in this build
 
 - Local profile with daily JEE and college study-hour targets.
-- Daily checklist, Pomodoro focus timer and focus-time logging.\n- Reward points based on completed study blocks, tasks, focus sessions and chapter steps.
+- Daily checklist, Pomodoro focus timer and focus-time logging.
+- Reward points based on completed study blocks, tasks, focus sessions and chapter steps.
 - Class 11 starter chapter tracker for Physics, Chemistry and Mathematics. Each chapter has lecture, notes, DPP/module, PYQ and revision steps.
 - Semester IV Mechanical subject trackers with syllabus review, unit-wise theory, problem practice, term work, practical record, viva and revision checkpoints.
 - Assignment, practical, viva, CAD/drawing, test and doubt-session task manager with priority and due dates.
