@@ -2,591 +2,207 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#00c26e">
-<meta name="description" content="StudyPilot — offline-first planner for JEE 2028 Class 11 + SBTE Mechanical Semester IV. Timetable, alarms, tests, doubts, mood & analytics.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="stylesheet" href="./styles.css">
-<title>StudyPilot — JEE 2028 + Semester IV</title>
+<meta name="description" content="StudyPilot — offline-first study planner for JEE 2028 Class 11 + SBTE Mechanical Semester IV. Install on your phone, no login, data stays on device.">
+<meta property="og:title" content="StudyPilot — JEE 2028 + Semester IV Planner">
+<meta property="og:description" content="Timetable, alarms, chapter tracker, test lab, doubts, mood & analytics — installable PWA that works offline.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./app/icon-192.png" type="image/png">
+<title>StudyPilot — Download & Install</title>
+<style>
+:root{--green:#00c26e;--ink:#101315;--muted:#6b7280;--line:#e7e9ec;--bg:#f4f5f7;--amber:#f5b301}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--green);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+.hrow{display:flex;align-items:center;gap:14px;height:60px}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;flex:none}
+.brand b{display:block;font-size:16px;font-weight:900;line-height:1.1}
+.brand small{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+nav{margin-left:auto;display:flex;gap:18px;align-items:center}
+nav a{font-size:13.5px;font-weight:800;color:#33383d}
+nav a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:14px;padding:12px 20px;font-weight:900;font-size:14.5px;border:none;cursor:pointer}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(0,194,110,.32)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-soft{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:12px}
+.hero{padding:56px 0 30px;text-align:center}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;font-weight:900;color:var(--green);text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:10px 0 12px}
+.hero h1 span{color:var(--green)}
+.hero p{max-width:640px;margin:0 auto;color:#444b52;font-size:16.5px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.tiny{font-size:12.5px;color:var(--muted);margin-top:12px;font-weight:600}
+section{padding:42px 0}
+h2{font-size:clamp(24px,3.5vw,34px);font-weight:900;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14.5px;margin-top:6px;max-width:680px}
+.center{text-align:center}.center .sub{margin:6px auto 0}
+/* phone preview */
+.phone-stage{display:flex;justify-content:center;margin-top:30px;position:relative}
+.phone-frame{width:min(392px,94vw);height:min(790px,78vh);min-height:560px;background:#101315;border-radius:52px;padding:13px;box-shadow:0 34px 70px rgba(16,19,21,.35),inset 0 0 0 2px #2a2f33;position:relative}
+.phone-frame iframe{width:100%;height:100%;border:0;background:var(--bg);border-radius:40px;display:block}
+.island{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:104px;height:26px;background:#101315;border-radius:999px;z-index:5;pointer-events:none}
+.live-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11px;font-weight:900;padding:5px 14px;border-radius:999px;letter-spacing:.06em}
+/* features */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(16,19,21,.05)}
+.card .ico{font-size:26px}
+.card h3{font-size:15.5px;font-weight:900;margin:10px 0 5px}
+.card p{font-size:13.5px;color:#565d64}
+/* install */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:26px}
+.steps{counter-reset:s;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;align-items:flex-start}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:26px;height:26px;border-radius:9px;background:var(--green);color:#fff;font-weight:900;font-size:13px;display:grid;place-items:center}
+.step b{font-size:14px;display:block}
+.step span{font-size:12.5px;color:#565d64}
+/* about + dev */
+.about-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:18px}
+.about-list li{list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:13.5px;font-weight:700}
+.about-list li::before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}
+.dev{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#101315,#22302b);color:#fff;border-radius:24px;padding:26px;margin-top:24px;flex-wrap:wrap}
+.dev .ava{width:64px;height:64px;border-radius:20px;background:var(--green);display:grid;place-items:center;font-weight:900;font-size:26px;flex:none}
+.dev h3{font-size:19px;font-weight:900}
+.dev p{font-size:13.5px;color:#c3ccc8;margin-top:3px}
+.dev .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dev .meta span{font-size:11.5px;font-weight:800;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 11px}
+.dev .links{margin-left:auto;display:flex;gap:10px}
+.legal{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-size:13px;color:var(--muted);font-weight:700;background:#fff}
+@media (max-width:720px){
+  nav{display:none}
+  .hero{padding-top:36px}
+  .dev .links{margin-left:0}
+}
+</style>
 </head>
 <body>
-<div class="phone">
 
-<!-- ============ TOP SHELL: desktop header + mobile bottom nav ============ -->
-<div class="top-shell">
-  <header class="desk-header">
-    <div class="desk-brand"><span class="brand-mark">SP</span>
-      <span><b>StudyPilot</b><small>JEE 2028 · SBTE Semester IV</small></span></div>
-    <div class="desk-meta" id="deskMeta">Offline · data stays on this device</div>
-    <button class="button button-green" id="deskQuick">＋ Quick add</button>
-  </header>
-  <nav class="bottom-nav" aria-label="Main">
-    <button class="nav-item active" data-view="today"><span class="ico">🏠</span><span>Today</span></button>
-    <button class="nav-item" data-view="jee"><span class="ico">📐</span><span>JEE</span></button>
-    <div class="nav-item fab">
-      <button class="fab-btn" id="fabBtn" aria-label="Quick actions">＋<span class="fab-t">&nbsp;Add</span></button>
-      <span class="lbl">Add</span>
-    </div>
-    <button class="nav-item" data-view="college"><span class="ico">🏫</span><span>College</span></button>
-    <button class="nav-item" data-view="more"><span class="ico">☰</span><span>More</span></button>
-  </nav>
+<header>
+  <div class="wrap hrow">
+    <span class="mark">SP</span>
+    <span class="brand"><b>StudyPilot</b><small>JEE 2028 · SBTE SEM IV</small></span>
+    <nav>
+      <a href="#preview">Preview</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#about">About</a>
+      <a href="#developer">Developer</a>
+    </nav>
+    <a class="btn btn-green btn-sm" href="./app/" style="margin-left:auto" id="mOpen">Open App</a>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <p class="eyebrow">Free · Offline · 100% on your phone</p>
+  <h1>StudyPilot — <span>plan kar, padh, clear kar</span></h1>
+  <p>JEE 2028 Class 11 + SBTE Mechanical Semester IV ka ek hi app: weekly timetable, alarms, chapter tracker, free test log, doubt notebook, mood care aur graphs. Koi login nahi — data sirf aapke phone me.</p>
+  <div class="cta">
+    <a class="btn btn-green" href="#install">📲 Install on phone</a>
+    <a class="btn btn-dark" href="./app/">▶ Open app in browser</a>
+  </div>
+  <p class="tiny">Chrome (Android/desktop) · installable PWA · works offline after first load</p>
 </div>
 
-<!-- ============ REGISTER / PROFILE PICKER ============ -->
-<section id="view-register" class="view content">
-  <div class="register-hero">
-    <p class="eyebrow" style="color:#eafff5">STUDY SYSTEM · 100% ON YOUR PHONE</p>
-    <h2>StudyPilot</h2>
-    <p>JEE 2028 Class 11 + Semester IV (SBTE Mechanical) — timetable, alarms, tests, doubts, mood &amp; rewards. No login, no cloud: everything stays on this device.</p>
-  </div>
-  <div id="registerFormWrap" hidden>
-    <section class="panel">
-      <div class="panel-head"><h3>Create your profile</h3><span class="badge">Step 1 of 1</span></div>
-      <form id="registerForm" class="form-grid">
-        <label>Your name<input name="name" required maxlength="40" placeholder="e.g. Rahul" autocomplete="name"></label>
-        <label>College name (optional)<input name="college" maxlength="60" placeholder="e.g. Polytechnic Patna"></label>
-        <label>Daily JEE target<select name="jeeHours">
-          <option value="3">3 hours/day</option><option value="4" selected>4 hours/day</option>
-          <option value="5">5 hours/day</option><option value="6">6 hours/day</option></select></label>
-        <label>Daily college-work target<select name="collegeHours">
-          <option value="1">1 hour/day</option><option value="2" selected>2 hours/day</option>
-          <option value="3">3 hours/day</option><option value="4">4 hours/day</option></select></label>
-        <label>Start date<input type="date" name="startDate" id="regStartDate" required></label>
-        <label>PW batch expiry (from your PW app)<input type="date" name="pwExpiry" value="2027-05-31"></label>
-        <label>Semester IV exam start (expected)<input type="date" name="semExam" value="2027-06-01"></label>
-        <label>JEE attempt year<select name="jeeExam">
-          <option value="2028-01-20" selected>JEE Main 2028 — Session 1 (tentative Jan 2028)</option>
-          <option value="2027-01-20">JEE Main 2027 — Session 1 (Jan 2027)</option></select></label>
-        <button class="button button-green full">Register &amp; start →</button>
-      </form>
-      <p class="muted" style="margin-top:8px">Saved only in this browser on this phone. Use Settings → Download backup to keep a copy.</p>
-    </section>
-  </div>
-  <div id="userPickerWrap" hidden>
-    <section class="panel">
-      <div class="panel-head"><h3>Who's studying?</h3><span class="badge">On this device</span></div>
-      <div id="userList" class="user-list"></div>
-      <div class="divider"></div>
-      <button id="showRegister" class="button button-soft full">＋ Register another user</button>
-    </section>
-  </div>
-</section>
-
-<!-- ============ TODAY ============ -->
-<section id="view-today" class="view content" hidden>
-  <div class="hero">
-    <p class="eyebrow" id="todayDate"></p>
-    <h2 id="greeting">Let's make today count.</h2>
-    <p id="heroSub">One block at a time — progress saves automatically.</p>
-  </div>
-  <div class="countdowns">
-    <div class="count-card" id="cdPw"><b>—</b><span>PW batch left</span></div>
-    <div class="count-card" id="cdSem"><b>—</b><span>Sem IV exam</span></div>
-    <div class="count-card" id="cdJee"><b>—</b><span>JEE Main 2028</span></div>
-  </div>
-  <div class="stat-grid">
-    <div class="ring-wrap">
-      <div class="ring" id="dailyRing"><b id="dailyPercent">0%</b></div><small>TODAY DONE</small>
-    </div>
-    <article class="stat-card"><span>JEE chapters</span><strong id="statChapters">0/45</strong><small>first pass complete</small></article>
-    <article class="stat-card"><span>Reward points</span><strong id="statPoints">0</strong><small id="statStreak">streak 0 days</small></article>
-    <article class="stat-card"><span>Focus today</span><strong id="statMinutes">0m</strong><small>logged study time</small></article>
-    <article class="stat-card"><span>Pending</span><strong id="statPending">0</strong><small>tasks &amp; deadlines</small></article>
-    <article class="stat-card"><span>Open doubts</span><strong id="statDoubts">0</strong><small>ask on Sunday</small></article>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">TODAY'S PLAN</p><h3>Daily checklist</h3></div>
-      <button class="text-button" data-go="timetable">Timetable →</button></div>
-    <div id="dailyTasks" class="task-list"></div>
-    <div class="pill-row" style="margin-top:10px">
-      <button class="link-pill green" id="checkAll">✓ All done</button>
-      <button class="link-pill soft" data-go="tasks">Open tasks</button>
-      <button class="link-pill soft" id="openQuick">＋ Quick add</button>
-    </div>
-  </section>
-  <div class="two-col">
-    <section class="panel">
-      <div class="panel-head"><div><p class="eyebrow">FOCUS MODE</p><h3>Pomodoro</h3></div><span class="badge">stay on one task</span></div>
-      <div class="pomodoro">
-        <div id="pomodoroDisplay">25:00</div>
-        <div class="pomodoro-controls">
-          <select id="timerPreset" aria-label="Timer length">
-            <option value="25">25 min</option><option value="50">50 min</option><option value="15">15 min</option>
-          </select>
-          <button id="timerStart" class="button button-green">Start</button>
-          <button id="timerPause" class="button button-soft">Pause</button>
-          <button id="timerReset" class="button button-soft">Reset</button>
-        </div>
-        <p id="timerStatus" class="muted">Timer runs while the app is open.</p>
-      </div>
-      <form id="focusForm" class="inline-form">
-        <input type="number" name="minutes" min="5" max="600" placeholder="Focus minutes" required>
-        <select name="subject">
-          <option>JEE Physics</option><option>JEE Chemistry</option><option>JEE Mathematics</option>
-          <option>College</option><option>Revision</option>
-        </select>
-        <button class="button button-primary">Log</button>
-      </form>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><div><p class="eyebrow">CAPTURE FAST</p><h3>Doubt in 60 seconds</h3></div>
-        <button class="text-button" data-go="doubts">Notebook →</button></div>
-      <form id="quickDoubt" class="quick-form">
-        <input name="question" required maxlength="400" placeholder="Write the doubt…">
-        <select name="subject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>College</option></select>
-        <button class="button button-soft">Save</button>
-      </form>
-      <div class="divider"></div>
-      <div class="panel-head" style="margin-top:8px"><div><p class="eyebrow">UP NEXT</p><h3>Deadlines</h3></div>
-        <button class="text-button" data-go="tests">Tests →</button></div>
-      <div id="upcomingList" class="task-list"></div>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><div><p class="eyebrow">MENTAL HEALTH</p><h3>How do you feel?</h3></div>
-        <button class="text-button" data-go="mood">Mood room →</button></div>
-      <div id="moodQuick" class="mood-pick"></div>
-    </section>
-  </div>
-</section>
-
-<!-- ============ JEE ============ -->
-<section id="view-jee" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">CLASS 11 → JEE MAIN 2028</p>
-    <h2>JEE roadmap</h2>
-    <p class="muted">6-month first pass (20 Dec 2026 → 15 May 2027) using your recorded PW Arjuna batch, before it expires on 31 May 2027.</p>
-  </div>
-  <div class="milestones" id="milestones"></div>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">MINIMUMS EVERY WEEK</p><h3>Weekly non-negotiables</h3></div></div>
-    <div class="rule-list" id="weeklyMinimums"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">WHEN TO DO WHAT</p><h3>Notes · Questions · Revision rules</h3></div></div>
-    <div class="rule-list" id="studySystem"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">MONTH BY MONTH</p><h3>6-month plan</h3></div></div>
-    <div class="plan-table" id="planTable"></div>
-  </section>
-  <div id="chapterTracker"></div>
-</section>
-
-<!-- ============ COLLEGE ============ -->
-<section id="view-college" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">SBTE BIHAR · MECHANICAL · SEM IV</p>
-    <h2>Semester IV</h2>
-    <p class="muted">Units from the official SBTE 2024–25 curriculum. Verify current-session notices with your college before exams.</p>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">MONTHLY TARGETS</p><h3>Sem IV plan → June exams</h3></div></div>
-    <div class="plan-table" id="collegePlan"></div>
-  </section>
-  <div id="subjectTracker" class="subject-grid"></div>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">ATTENDANCE</p><h3>College attendance log</h3></div></div>
-    <form id="attendanceForm" class="inline-form">
-      <input type="date" name="date" required>
-      <select name="status"><option value="present">Present</option><option value="absent">Absent</option><option value="leave">Leave</option></select>
-      <input name="note" maxlength="80" placeholder="Note (optional)">
-      <button class="button button-primary">Save</button>
-    </form>
-    <div id="attendanceSummary" style="margin-top:10px"></div>
-  </section>
-</section>
-
-<!-- ============ MORE (topics grid) ============ -->
-<section id="view-more" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">EVERYTHING ELSE</p>
-    <h2>Topics</h2>
-    <p class="muted">Timetable, tests, doubts, mood, rewards and settings.</p>
-  </div>
-  <div class="tile-grid" id="moreTiles"></div>
-</section>
-
-<!-- ============ TIMETABLE & ALARMS ============ -->
-<section id="view-timetable" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">PERFECT WEEK</p>
-    <h2>Timetable &amp; alarms</h2>
-    <p class="muted">Edit any slot. New days copy this plan automatically.</p>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3>Weekly timetable</h3>
-      <div class="pill-row"><button class="link-pill soft" id="resetTimetable">Reset template</button></div></div>
-    <div id="timetableList"></div>
-    <form id="slotForm" class="inline-form" style="margin-top:8px">
-      <select name="day" aria-label="Day">
-        <option value="1">Mon</option><option value="2">Tue</option><option value="3">Wed</option>
-        <option value="4">Thu</option><option value="5">Fri</option><option value="6">Sat</option><option value="0">Sun</option>
-      </select>
-      <input type="time" name="start" value="06:00" required>
-      <input type="time" name="end" value="08:00" required>
-      <input name="title" maxlength="60" placeholder="Slot title" required>
-      <select name="type">
-        <option value="jee">JEE</option><option value="college">College</option>
-        <option value="revision">Revision</option><option value="test">Test</option>
-        <option value="doubt">Doubt</option><option value="rest">Rest</option>
-      </select>
-      <button class="button button-primary">＋ Add slot</button>
-    </form>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">ALARMS</p><h3>Study alarms</h3></div>
-      <span class="badge">best-effort</span></div>
-    <div id="alarmList"></div>
-    <form id="alarmForm" class="inline-form">
-      <input type="time" name="time" value="05:50" required>
-      <input name="label" maxlength="40" placeholder="Label (e.g. Wake up)" required>
-      <button class="button button-primary">＋ Alarm</button>
-    </form>
-    <p class="muted" style="margin-top:8px">⚠ Alarms ring only while StudyPilot is open — Android may pause background apps. For guaranteed wake-ups, also set the same alarm in your phone's Clock app, and tap "Enable notifications" in Settings.</p>
-    <div class="pill-row" style="margin-top:6px">
-      <button class="link-pill green" id="notifyBtn2">🔔 Enable notifications</button>
-      <button class="link-pill soft" data-go="settings">Settings</button>
-    </div>
-  </section>
-</section>
-
-<!-- ============ TESTS ============ -->
-<section id="view-tests" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">FREE TESTS + YOUR SCORES</p>
-    <h2>Test lab</h2>
-    <p class="muted">Log every mock, chapter test and college PTA with analysis. Free sources below — no money needed.</p>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3>Free test sources</h3><span class="badge">₹0</span></div>
-    <div id="testSources"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>Suggested test schedule</h3></div>
-    <div class="rule-list">
-      <div class="rule"><b>Dec–Jan</b><span>2 chapter tests/week + 1 NTA full mock (exam-screen practice).</span></div>
-      <div class="rule"><b>Feb–May</b><span>Every Sunday: 1 full mock (9 AM–12 PM) + analysis the same day. 1 chapter test after each finished chapter.</span></div>
-      <div class="rule"><b>June</b><span>College exams only — no new JEE tests.</span></div>
-      <div class="rule"><b>Rule</b><span>Score &lt;60% → re-solve errors before the next mock. Always log the test below.</span></div>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>Log a test</h3></div>
-    <form id="testForm" class="form-grid">
-      <label>Test name<input name="name" required maxlength="80" placeholder="e.g. NTA full mock #4"></label>
-      <div class="inline-form">
-        <select name="category"><option>JEE full mock</option><option>JEE chapter test</option><option>JEE subject test</option><option>College PTA</option><option>College practice</option></select>
-        <input type="date" name="date" required>
-      </div>
-      <div class="inline-form">
-        <input type="number" name="score" min="0" placeholder="Score" required>
-        <input type="number" name="max" min="1" placeholder="Max marks" required>
-      </div>
-      <label>Source<select name="source" id="testSourceSelect"></select></label>
-      <label>Analysis — what went wrong?<textarea name="analysis" rows="2" maxlength="500" placeholder="Weak chapters, silly mistakes, time management…"></textarea></label>
-      <button class="button button-green">Save test result</button>
-    </form>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>Score trend</h3><span class="badge" id="testAvgBadge">—</span></div>
-    <div id="testChart"></div>
-  </section>
-  <div id="testList"></div>
-</section>
-
-<!-- ============ DOUBTS ============ -->
-<section id="view-doubts" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">WRITE IT · SOLVE IT · CLOSE IT</p>
-    <h2>Doubt notebook</h2>
-    <p class="muted">Capture instantly while studying; clear them in the Sunday doubt session (19:00).</p>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3>Add doubt</h3><span class="badge" id="openDoubtBadge">0 open</span></div>
-    <form id="doubtForm" class="form-grid">
-      <label>Question<textarea name="question" required maxlength="1200" rows="3" placeholder="What exactly is confusing?"></textarea></label>
-      <div class="inline-form">
-        <select name="subject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>College</option></select>
-        <input name="topic" maxlength="80" placeholder="Chapter / topic">
-      </div>
-      <button class="button button-primary">Save doubt</button>
-    </form>
-  </section>
-  <div class="filter-row">
-    <select id="doubtFilter"><option value="open">Open doubts</option><option value="all">All</option><option value="resolved">Resolved</option></select>
-    <select id="doubtSubjectFilter"><option value="all">All subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>College</option></select>
-  </div>
-  <div id="doubtList" class="doubt-list" style="display:flex;flex-direction:column;gap:12px"></div>
-</section>
-
-<!-- ============ TASKS ============ -->
-<section id="view-tasks" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">ASSIGNMENTS · PRACTICALS · TARGETS</p>
-    <h2>Tasks</h2>
-    <p class="muted">College term work, lab records, JEE targets — with due dates and priorities.</p>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3>New task</h3></div>
-    <form id="taskForm" class="form-grid">
-      <label>Title<input name="title" required maxlength="120" placeholder="e.g. Fluid mechanics assignment 3"></label>
-      <div class="inline-form">
-        <select name="category">
-          <option>Assignment</option><option>Practical record</option><option>Viva</option>
-          <option>CAD / Drawing</option><option>JEE</option><option>Test</option><option>Personal</option>
-        </select>
-        <input name="subject" maxlength="60" placeholder="Subject / area">
-      </div>
-      <div class="inline-form">
-        <input type="date" name="due">
-        <select name="priority"><option>Normal</option><option>High</option><option>Urgent</option></select>
-      </div>
-      <button class="button button-green">＋ Create task</button>
-    </form>
-  </section>
-  <div class="filter-row">
-    <select id="taskFilter"><option value="all">All</option><option value="open">Pending</option><option value="done">Done</option></select>
-    <select id="categoryFilter"><option value="all">All categories</option>
-      <option>Assignment</option><option>Practical record</option><option>Viva</option>
-      <option>CAD / Drawing</option><option>JEE</option><option>Test</option><option>Personal</option></select>
-  </div>
-  <div id="allTasks" class="task-list"></div>
-</section>
-
-<!-- ============ MOOD / MENTAL HEALTH ============ -->
-<section id="view-mood" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">MIND CARE</p>
-    <h2>Mood room</h2>
-    <p class="muted">30 seconds a day keeps burnout away. Track mood &amp; stress, breathe, and see your month.</p>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3>Today's check-in</h3><span class="badge" id="moodStreak">0-day streak</span></div>
-    <div id="moodPick" class="mood-pick"></div>
-    <label style="margin-top:12px">Stress level
-      <select id="stressSelect"><option value="1">1 — calm</option><option value="2">2 — light</option>
-        <option value="3" selected>3 — moderate</option><option value="4">4 — high</option><option value="5">5 — overwhelming</option></select>
-    </label>
-    <label style="margin-top:8px">Note (optional)<textarea id="moodNote" rows="2" maxlength="300" placeholder="What made today like this?"></textarea></label>
-    <button id="saveMood" class="button button-green full" style="margin-top:10px">Save check-in</button>
-  </section>
-  <div class="summary-card" id="moodSummary">
-    <p class="eyebrow" style="color:#be185d">MONTHLY MOOD SUMMARY</p>
-    <h3 id="moodSummaryTitle">No data yet</h3>
-    <p class="muted" id="moodSummaryText">Check in daily to unlock your monthly mood story.</p>
-    <span class="blob">😊</span>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3 id="moodCalTitle">Mood calendar</h3>
-      <div class="pill-row"><button class="link-pill soft" id="moodPrev">‹</button><button class="link-pill soft" id="moodNext">›</button></div></div>
-    <div class="mood-cal" id="moodCalendar"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">4-7-8 BREATHING</p><h3>2-minute calm down</h3></div>
-      <span class="badge">stress ↓</span></div>
-    <div class="breath-stage">
-      <div class="breath-blob" id="breathBlob">Ready?</div>
-      <div class="breath-count" id="breathCount">—</div>
-      <p class="muted" id="breathHint">Inhale 4 · Hold 7 · Exhale 8. Three rounds are enough between study blocks.</p>
-      <div class="pill-row">
-        <button class="link-pill green" id="breathStart">▶ Start</button>
-        <button class="link-pill soft" id="breathStop">■ Stop</button>
-      </div>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>Anti-burnout rules</h3></div>
-    <div class="rule-list">
-      <div class="rule"><b>Sleep</b><span>6.5–7.5 hours minimum. An all-nighter costs two lost days.</span></div>
-      <div class="rule"><b>Breaks</b><span>5 min after every 50-min block; a full half-day off each week.</span></div>
-      <div class="rule"><b>Compare</b><span>Only with your yesterday's self — never with rank lists on social media.</span></div>
-      <div class="rule"><b>Pressure</b><span>If stress stays 4–5 for a week, talk to family/college counselor — grades recover, health does not.</span></div>
-    </div>
-  </section>
-</section>
-
-<!-- ============ REWARDS ============ -->
-<section id="view-rewards" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">EARN FOR REAL STUDY</p>
-    <h2>Rewards</h2>
-    <p class="muted">Points come only from completed study work — checklist, chapters, focus hours, tests, doubts.</p>
-  </div>
-  <div class="level-card">
-    <div class="lvl" id="rewardLevel">LEVEL 1 · ROOKIE</div>
-    <div class="pts"><span id="rewardPoints">0</span> <small style="font-size:14px;color:#9ca8a3">pts</small></div>
-    <div class="bar-track"><div class="bar-fill" id="rewardBar" style="width:0%"></div></div>
-    <p style="font-size:12px;color:#c9d2ce;margin-top:6px" id="rewardNext">Complete your first checklist to start.</p>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3>How to earn</h3></div>
-    <div class="rule-list">
-      <div class="rule"><b>+5 pts</b><span>Each completed daily checklist block</span></div>
-      <div class="rule"><b>+10 pts</b><span>Each completed task / assignment</span></div>
-      <div class="rule"><b>+5 pts</b><span>Every 25 minutes of logged focus</span></div>
-      <div class="rule"><b>+2 pts</b><span>Each chapter step (lecture/notes/DPP/PYQ/rev) ticked</span></div>
-      <div class="rule"><b>+15 pts</b><span>Every test logged with analysis</span></div>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>Badges</h3><span class="badge" id="badgeCount">0/10</span></div>
-    <div class="badge-grid" id="badgeGrid"></div>
-  </section>
-</section>
-
-<!-- ============ ANALYTICS ============ -->
-<section id="view-analytics" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">GRAPHS · PROGRESS · GAPS</p>
-    <h2>Analytics</h2>
-    <p class="muted">Everything calculated on this device from your own logs.</p>
-  </div>
-  <div class="insight" id="insightBox">Log focus and tasks to unlock your analysis.</div>
-  <div class="stat-grid two">
-    <article class="stat-card"><span>Total focus</span><strong id="totalFocus">0h</strong></article>
-    <article class="stat-card"><span>Tasks done</span><strong id="tasksDone">0</strong></article>
-    <article class="stat-card"><span>Tests logged</span><strong id="testsCount">0</strong></article>
-    <article class="stat-card"><span>Attendance</span><strong id="attendanceRate">—</strong></article>
-    <article class="stat-card"><span>JEE progress</span><strong id="jeeProgressPct">0%</strong></article>
-    <article class="stat-card"><span>Sem IV progress</span><strong id="semProgressPct">0%</strong></article>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3>Last 7 days — focus minutes</h3></div>
-    <div id="weeklyChart" class="bar-chart"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>Subject-wise focus</h3></div>
-    <div id="subjectHours" class="subject-hours"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>JEE chapter completion</h3></div>
-    <div id="chapterBars"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>Pending checklist</h3></div>
-    <div id="pendingSummary" class="rule-list"></div>
-  </section>
-</section>
-
-<!-- ============ RESOURCES ============ -->
-<section id="view-resources" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">FREE · LEGAL · ENOUGH TO CRACK IT</p>
-    <h2>Resources</h2>
-    <p class="muted">Books, one-shot videos, free tests and doubt sources — everything ₹0.</p>
-  </div>
-  <section class="panel">
-    <div class="panel-head"><h3>📚 Free books &amp; material</h3></div>
-    <div id="bookList"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>▶ YouTube one-shots</h3><span class="badge">chapter in 1 video</span></div>
-    <p class="muted" style="margin-bottom:8px">One-shot method: watch the one-shot FIRST (2–3 h), then solve DPP — never two full lecture series for one chapter.</p>
-    <div id="ytList"></div>
-    <div class="divider"></div>
-    <p style="font-size:12.5px;font-weight:800;margin-bottom:6px">Quick chapter search:</p>
-    <div class="ch-links" id="oneShotLinks"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>🧪 Free test series</h3></div>
-    <div id="resourceTests"></div>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><h3>❓ Doubt solving</h3></div>
-    <div id="doubtSources"></div>
-  </section>
-</section>
-
-<!-- ============ SETTINGS ============ -->
-<section id="view-settings" class="view content" hidden>
-  <div class="section-intro">
-    <p class="eyebrow">YOUR DATA · YOUR PHONE</p>
-    <h2>Settings</h2>
-    <p class="muted">No login, no cloud, no tracking. Registered users list is stored only on this device.</p>
-  </div>
-  <div class="settings-grid">
-    <section class="panel">
-      <div class="panel-head"><h3>Profile &amp; targets</h3></div>
-      <form id="settingsForm" class="form-grid">
-        <label>Name<input name="name" required maxlength="40"></label>
-        <label>College<input name="college" maxlength="60"></label>
-        <div class="inline-form">
-          <label>JEE hrs/day<select name="jeeHours"><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-          <label>College hrs/day<select name="collegeHours"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-        </div>
-        <div class="inline-form">
-          <label>PW expiry<input type="date" name="pwExpiry"></label>
-          <label>Sem IV exam<input type="date" name="semExam"></label>
-        </div>
-        <button class="button button-primary">Save settings</button>
-      </form>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><h3>Registered users (this device)</h3><span class="badge" id="userCountBadge">1</span></div>
-      <div id="settingsUsers" class="user-list"></div>
-      <div class="divider"></div>
-      <div class="pill-row">
-        <button class="link-pill soft" id="addUserBtn">＋ New user</button>
-        <button class="link-pill soft" id="switchUserBtn">Switch user</button>
-      </div>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><h3>Notifications</h3></div>
-      <p class="muted">Enable for in-app alarm rings &amp; reminders while StudyPilot is open.</p>
-      <button id="notifyBtn" class="button button-soft full">🔔 Enable notifications</button>
-      <p id="notifyStatus" class="muted" style="margin-top:6px"></p>
-    </section>
-    <section class="panel">
-      <div class="panel-head"><h3>Backup &amp; restore</h3></div>
-      <p class="muted">JSON backup = profile, timetable, chapters, tests, doubts, mood, tasks. Save it before clearing browser data.</p>
-      <div class="pill-row" style="margin-top:8px">
-        <button id="exportBtn" class="link-pill green">⬇ Download backup</button>
-        <label class="link-pill soft" style="margin:0">⬆ Restore<input id="importFile" type="file" accept="application/json,.json" style="display:none"></label>
-      </div>
-      <p id="backupMessage" class="muted" style="margin-top:8px" aria-live="polite"></p>
-    </section>
-    <section class="panel danger-panel">
-      <div class="panel-head"><h3>Delete local data</h3></div>
-      <p class="muted">Permanently clears this user's data from this browser. Export a backup first.</p>
-      <button id="resetBtn" class="button button-danger full" style="margin-top:8px">Delete all local data</button>
-    </section>
-  </div>
-</section>
-
-<footer class="app-footer">StudyPilot · offline-first · records stay on this device</footer>
-
-<!-- ============ DIALOGS ============ -->
-<dialog id="quickDialog">
-  <div class="panel-head"><h3>Quick add</h3><button type="button" class="icon-button" data-close="quickDialog">×</button></div>
-  <div class="dialog-body">
-    <div class="quick-grid">
-      <button data-quick="task"><span class="qi">✅</span>Task</button>
-      <button data-quick="doubt"><span class="qi">❓</span>Doubt</button>
-      <button data-quick="test"><span class="qi">🧪</span>Test</button>
-      <button data-quick="mood"><span class="qi">🙂</span>Mood</button>
-      <button data-quick="focus"><span class="qi">⏱</span>Focus</button>
-      <button data-quick="alarm"><span class="qi">⏰</span>Alarm</button>
+<section id="preview" class="wrap center">
+  <h2>Phone par app kaisa dikhta hai</h2>
+  <p class="sub">Neeche <b>live phone preview</b> hai — frame ke andar scroll aur click karke app seedha try kar sakte ho. Yahi layout phone par install hone ke baad dikhta hai.</p>
+  <div class="phone-stage">
+    <div class="phone-frame">
+      <span class="live-tag">LIVE · TRY IT</span>
+      <span class="island"></span>
+      <iframe src="./app/" title="StudyPilot phone preview" loading="lazy" allow="clipboard-write"></iframe>
     </div>
   </div>
-</dialog>
+  <p class="tiny">Tip: phone par kholne ke liye <b>Open App</b> dabao, phir install steps follow karo.</p>
+</section>
 
-<dialog id="taskDialog">
-  <form id="dialogTaskForm">
-    <div class="panel-head"><h3>Quick task</h3><button type="button" class="icon-button" data-close="taskDialog">×</button></div>
-    <label>Title<input name="title" required maxlength="120"></label>
-    <div class="inline-form">
-      <select name="category"><option>Assignment</option><option>Practical record</option><option>Viva</option>
-        <option>CAD / Drawing</option><option>JEE</option><option>Test</option><option>Personal</option></select>
-      <input type="date" name="due">
+<section id="features" class="wrap">
+  <h2>Features — sab kuch ek app me</h2>
+  <p class="sub">Student ke liye banaya gaya, professor jaisi planning ke saath: minimum weekly targets, revision rules aur pending-work graphs.</p>
+  <div class="grid">
+    <div class="card"><span class="ico">📅</span><h3>Timetable &amp; alarms</h3><p>Mon–Sun editable slots (JEE/college/revision) + study alarms with day repeat.</p></div>
+    <div class="card"><span class="ico">📐</span><h3>JEE 6-month plan</h3><p>20 Dec → 15 May first pass: month-wise chapters, weekly minimums, Day 0/1/7/21 revision rules, 45-chapter tracker with one-shot links.</p></div>
+    <div class="card"><span class="ico">🏫</span><h3>Semester IV tracker</h3><p>Official SBTE units (2425401–405), unit steps, term work, attendance % and June-exam plan.</p></div>
+    <div class="card"><span class="ico">🧪</span><h3>Test lab + free sources</h3><p>Log every mock with marks &amp; analysis, score-trend graph, NTA Exam Prep Karo &amp; other free tests listed.</p></div>
+    <div class="card"><span class="ico">❓</span><h3>Doubt notebook</h3><p>60-second capture while studying, filters, solution notes, Sunday doubt-session flag.</p></div>
+    <div class="card"><span class="ico">🌈</span><h3>Mood room</h3><p>Daily mood &amp; stress check-in, monthly calendar, 4-7-8 breathing and anti-burnout rules.</p></div>
+    <div class="card"><span class="ico">🏆</span><h3>Rewards</h3><p>Points, levels and badges — sirf real study activity se.</p></div>
+    <div class="card"><span class="ico">📊</span><h3>Analytics</h3><p>Focus bars, subject hours, JEE/Sem progress, pending checklist aur plain-language insight.</p></div>
+    <div class="card"><span class="ico">🔒</span><h3>Local &amp; offline</h3><p>No account, no cloud, no tracking. JSON backup/restore — data kabhi phone se bahar nahi jaata.</p></div>
+  </div>
+</section>
+
+<section id="install" class="wrap">
+  <h2>Install kaise karein</h2>
+  <p class="sub">Phone par app ki tarah install karo — icon ban jayega, full-screen chalega, offline bhi.</p>
+  <div class="two">
+    <div class="card">
+      <h3>📲 Android phone (Chrome)</h3>
+      <div class="steps">
+        <div class="step"><div><b>Link phone me kholo</b><span>Upar <b>Open App</b> dabao ya ye link phone ke Chrome me bhejo: <br><a href="./app/">p4rnt.github.io/Game-collection-/app/</a></span></div></div>
+        <div class="step"><div><b>⋮ Menu → Add to Home screen</b><span>Chrome ke three-dots menu me "Add to Home screen" ya "Install app" option aayega.</span></div></div>
+        <div class="step"><div><b>Install confirm karo</b><span>StudyPilot icon home screen par aa jayega — app jaisa full-screen chalega.</span></div></div>
+      </div>
+      <p style="margin-top:14px"><a class="btn btn-green" href="./app/">📲 Open app to install</a></p>
     </div>
-    <button class="button button-green full">Save task</button>
-  </form>
-</dialog>
+    <div class="card">
+      <h3>💻 Computer / laptop (Chrome)</h3>
+      <div class="steps">
+        <div class="step"><div><b>Open App par click karo</b><span>App browser me khulega — desktop layout (header nav + wide screens) ke saath.</span></div></div>
+        <div class="step"><div><b>Install icon address bar me</b><span>Address bar me "Install" (monitor icon) dikhe to click karo — alag window ban jayegi.</span></div></div>
+        <div class="step"><div><b>Backup zarur le</b><span>Settings → Download backup — phone/browser badalne se pehle.</span></div></div>
+      </div>
+      <p style="margin-top:14px"><a class="btn btn-dark" href="./app/">▶ Open in browser</a></p>
+    </div>
+  </div>
+</section>
 
-<div id="toast" role="status"></div>
-<script src="./data.js"></script>
-<script src="./app.js"></script>
+<section id="about" class="wrap">
+  <h2>About StudyPilot</h2>
+  <p class="sub">Ek focused study-system app un students ke liye jo Class 11 JEE preparation aur diploma (SBTE Mechanical, Semester IV) saath me manage kar rahe hain — bina kisi paid tool ke.</p>
+  <ul class="about-list">
+    <li>Registration page — local user list, har user ka data usi device par</li>
+    <li>PW batch expiry countdown (31 May 2027) + Sem IV exam + JEE 2028 timers</li>
+    <li>Daily checklist jo timetable se khud banti hai</li>
+    <li>Notes-vs-questions revision rules (Day 0 / 1 / 7 / 21)</li>
+    <li>Free books, YouTube one-shots aur free test sources ki directory</li>
+    <li>Assignment, practical record aur attendance tracking</li>
+    <li>Service-worker offline shell + PWA install</li>
+    <li>JSON export/import backup</li>
+  </ul>
+  <p class="legal">Disclaimer: StudyPilot independent hai — Physics Wallah, NTA, SBTE ya kisi bhi institute se affiliated nahi. Syllabus/plans educational guidance hain; official bulletins aur apne college notices ko prefer karein. Ye ek installable web app (PWA) hai, Play Store-signed APK nahi.</p>
+</section>
+
+<section id="developer" class="wrap">
+  <h2>Developer info</h2>
+  <div class="dev">
+    <span class="ava">P</span>
+    <div>
+      <h3>P4rnt</h3>
+      <p>Creator &amp; maintainer · open-source on GitHub</p>
+      <div class="meta">
+        <span>Version 3.1</span><span>Updated Dec 2026</span><span>HTML · CSS · Vanilla JS PWA</span><span>Offline-first</span><span>Local-only data</span>
+      </div>
+    </div>
+    <div class="links">
+      <a class="btn btn-soft btn-sm" href="https://github.com/P4rnt/Game-collection-" target="_blank" rel="noopener">GitHub repo</a>
+      <a class="btn btn-green btn-sm" href="https://github.com/P4rnt/Game-collection-/issues" target="_blank" rel="noopener">Report issue</a>
+    </div>
+  </div>
+  <p class="legal">
+    Contact &amp; support: GitHub Issues ke through. Contributions welcome (PRs on <b>main</b>).<br>
+    Privacy: koi analytics, koi cookie, koi server upload nahi — aapka profile, progress, attendance aur mood entries sirf us browser ke local storage me rehte hain. Settings → Download backup se JSON copy le sakte hain.
+  </p>
+</section>
+
+<footer>
+  <div class="wrap">StudyPilot · <a href="./app/">Open App</a> · © 2026 P4rnt · Made for students, free forever</div>
+</footer>
+
 </body>
 </html>
