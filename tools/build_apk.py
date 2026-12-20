@@ -516,7 +516,7 @@ def main():
     verify_dex(dex)
 
     print("[3/4] packaging…")
-    assets = ["index.html", "app.js", "data.js", "styles.css", "sw.js",
+    assets = ["index.html", "app.js", "data.js", "storage.js", "styles.css", "sw.js",
               "manifest.webmanifest", "icon-192.png", "icon-512.png"]
     with zipfile.ZipFile(UNSIGNED, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(zipfile.ZipInfo("AndroidManifest.xml"), manifest)
