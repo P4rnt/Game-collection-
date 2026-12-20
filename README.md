@@ -56,7 +56,7 @@ Confirm the 2026–27 session notice, unit distribution and college exam timetab
 
 Two ways — pick either:
 
-**A) APK (recommended):** download **`StudyPilot.apk`** from the site's Download section (or repo root), open the file on the phone, allow "Install from this source" if asked, and install. It opens straight into the phone layout, portrait, fully offline. Package `com.studypilot.app`, Android 5.0+ (minSdk 21), signed v1+v2+v3 (self-signed key in `tools/signing/` — keep it to install updates over existing installs).
+**A) APK (recommended):** download the latest **`StudyPilot.apk`** from the site's Download section or GitHub Releases, open the file on the phone, allow "Install from this source" if asked, and install. It opens straight into the phone layout, portrait, fully offline. Package `com.studypilot.app`, Android 5.0+ (minSdk 21), signed v1+v2+v3 (self-signed key in `tools/signing/` — keep it to install updates over existing installs).
 
 **B) PWA:** open the site in Chrome on Android → Menu (⋮) → **Add to Home screen** / **Install app**. Works offline after the first load.
 
