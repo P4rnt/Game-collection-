@@ -826,13 +826,14 @@ function renderAll() {
   if (!db || !db.profile) {
     renderRegister();
     $$(".view").forEach(v => v.hidden = v.id !== "view-register");
-    $$(".bottom-nav").forEach(n => n.style.display = "none");
+    $$(".top-shell").forEach(n => n.style.display = "none");
     $("#pageTitle") && ($("#pageTitle").textContent = "StudyPilot");
     return;
   }
-  $$(".bottom-nav").forEach(n => n.style.display = "");
+  $$(".top-shell").forEach(n => n.style.display = "");
   $$(".view").forEach(v => v.hidden = v.id !== "view-" + activeView);
   renderNav();
+  if (db && db.profile) { const dm = $("#deskMeta"); if (dm) dm.textContent = db.profile.name + " · streak " + streakDays() + "🔥 · " + points() + " pts"; }
   switch (activeView) {
     case "today": renderToday(); break;
     case "jee": renderJee(); break;
@@ -928,6 +929,7 @@ function init() {
 
   // fab + quick actions
   $("#fabBtn").onclick = () => $("#quickDialog").showModal();
+  const dq = $("#deskQuick"); if (dq) dq.onclick = () => $("#quickDialog").showModal();
   $("#openQuick").onclick = () => $("#quickDialog").showModal();
   $$("#quickDialog [data-quick]").forEach(b => b.onclick = () => {
     $("#quickDialog").close();

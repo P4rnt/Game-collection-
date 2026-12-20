@@ -14,6 +14,26 @@
 <body>
 <div class="phone">
 
+<!-- ============ TOP SHELL: desktop header + mobile bottom nav ============ -->
+<div class="top-shell">
+  <header class="desk-header">
+    <div class="desk-brand"><span class="brand-mark">SP</span>
+      <span><b>StudyPilot</b><small>JEE 2028 · SBTE Semester IV</small></span></div>
+    <div class="desk-meta" id="deskMeta">Offline · data stays on this device</div>
+    <button class="button button-green" id="deskQuick">＋ Quick add</button>
+  </header>
+  <nav class="bottom-nav" aria-label="Main">
+    <button class="nav-item active" data-view="today"><span class="ico">🏠</span><span>Today</span></button>
+    <button class="nav-item" data-view="jee"><span class="ico">📐</span><span>JEE</span></button>
+    <div class="nav-item fab">
+      <button class="fab-btn" id="fabBtn" aria-label="Quick actions">＋<span class="fab-t">&nbsp;Add</span></button>
+      <span class="lbl">Add</span>
+    </div>
+    <button class="nav-item" data-view="college"><span class="ico">🏫</span><span>College</span></button>
+    <button class="nav-item" data-view="more"><span class="ico">☰</span><span>More</span></button>
+  </nav>
+</div>
+
 <!-- ============ REGISTER / PROFILE PICKER ============ -->
 <section id="view-register" class="view content">
   <div class="register-hero">
@@ -536,18 +556,6 @@
 </section>
 
 <footer class="app-footer">StudyPilot · offline-first · records stay on this device</footer>
-
-<!-- ============ BOTTOM NAV ============ -->
-<nav class="bottom-nav" aria-label="Main">
-  <button class="nav-item active" data-view="today"><span class="ico">🏠</span><span>Today</span></button>
-  <button class="nav-item" data-view="jee"><span class="ico">📐</span><span>JEE</span></button>
-  <div class="nav-item fab">
-    <button class="fab-btn" id="fabBtn" aria-label="Quick actions">＋</button>
-    <span class="lbl">Add</span>
-  </div>
-  <button class="nav-item" data-view="college"><span class="ico">🏫</span><span>College</span></button>
-  <button class="nav-item" data-view="more"><span class="ico">☰</span><span>More</span></button>
-</nav>
 
 <!-- ============ DIALOGS ============ -->
 <dialog id="quickDialog">
