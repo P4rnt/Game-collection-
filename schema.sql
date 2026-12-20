@@ -1,0 +1,3 @@
+-- Public catalogue metadata only. Never store student profile or progress here.
+CREATE TABLE IF NOT EXISTS app_catalogue (id INTEGER PRIMARY KEY CHECK(id=1), app_name TEXT NOT NULL, curriculum_basis TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+INSERT OR IGNORE INTO app_catalogue(id,app_name,curriculum_basis) VALUES(1,'StudyPilot','SBTE Bihar Mechanical Semester IV 2024-25; verify current session notice');
