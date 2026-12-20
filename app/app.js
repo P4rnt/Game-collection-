@@ -1,4 +1,6 @@
 "use strict";
+(async function bootStudyPilot(){
+await window.StudyPilotStorage.ready;
 /* StudyPilot v3 — local-first study planner (JEE 2028 Class 11 + SBTE Sem IV) */
 
 const USERS_KEY = "studypilot-users";
@@ -28,12 +30,12 @@ function blankDb(profile) {
   };
 }
 function loadUsers() {
-  try { const u = JSON.parse(localStorage.getItem(USERS_KEY)); return Array.isArray(u) ? u : []; } catch { return []; }
+  try { const u = JSON.parse(StudyPilotStorage.getItem(USERS_KEY)); return Array.isArray(u) ? u : []; } catch { return []; }
 }
-function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function saveUsers(u) { StudyPilotStorage.setItem(USERS_KEY, JSON.stringify(u)); }
 function loadDb(id) {
   try {
-    const x = JSON.parse(localStorage.getItem(dataKey(id)));
+    const x = JSON.parse(StudyPilotStorage.getItem(dataKey(id)));
     if (!x || typeof x !== "object") return null;
     const base = blankDb(x.profile || null);
     return { ...base, ...x, profile: x.profile || null };
@@ -41,20 +43,20 @@ function loadDb(id) {
 }
 function saveDb() {
   if (!db || !activeId) return;
-  try { localStorage.setItem(dataKey(activeId), JSON.stringify(db)); }
+  try { StudyPilotStorage.setItem(dataKey(activeId), JSON.stringify(db)); }
   catch (e) { toast("Storage full — export a backup from Settings."); console.error(e); }
 }
 
 let users = loadUsers();
-let activeId = localStorage.getItem(ACTIVE_KEY) || null;
+let activeId = StudyPilotStorage.getItem(ACTIVE_KEY) || null;
 let db = activeId ? loadDb(activeId) : null;
-if (activeId && !db) { activeId = null; localStorage.removeItem(ACTIVE_KEY); }
+if (activeId && !db) { activeId = null; StudyPilotStorage.removeItem(ACTIVE_KEY); }
 
 /* migrate legacy v2 data once */
 function migrateLegacy() {
   if (users.length || activeId) return;
   let old = null;
-  try { old = JSON.parse(localStorage.getItem(LEGACY_KEY)); } catch { /* ignore */ }
+  try { old = JSON.parse(StudyPilotStorage.getItem(LEGACY_KEY)); } catch { /* ignore */ }
   if (!old || !old.profile) return;
   const id = uid();
   const p = blankDb({
@@ -67,9 +69,9 @@ function migrateLegacy() {
   p.daily = old.daily || {}; p.tasks = old.tasks || []; p.doubts = old.doubts || [];
   p.attendance = old.attendance || []; p.focus = old.focus || [];
   if (old.reminder) p.alarms.push({ id: uid(), time: old.reminder.time, label: old.reminder.message || "Study reminder", days: [0, 1, 2, 3, 4, 5, 6], enabled: true });
-  localStorage.setItem(dataKey(id), JSON.stringify(p));
+  StudyPilotStorage.setItem(dataKey(id), JSON.stringify(p));
   saveUsers([{ id, name: p.profile.name, createdAt: new Date().toISOString() }]);
-  activeId = id; localStorage.setItem(ACTIVE_KEY, id); db = p;
+  activeId = id; StudyPilotStorage.setItem(ACTIVE_KEY, id); db = p;
 }
 migrateLegacy();
 
@@ -210,7 +212,7 @@ function renderRegister() {
   $$("#userList [data-user]").forEach(b => b.onclick = () => switchUser(b.dataset.user));
 }
 function switchUser(id) {
-  activeId = id; localStorage.setItem(ACTIVE_KEY, id);
+  activeId = id; StudyPilotStorage.setItem(ACTIVE_KEY, id);
   db = loadDb(id);
   if (!db) { db = blankDb({ name: (users.find(u => u.id === id) || {}).name || "Student", college: "", jeeHours: 4, collegeHours: 2, startDate: localDate(), pwExpiry: "2027-05-31", semExam: "2027-06-01", jeeExam: "2028-01-20" }); saveDb(); }
   ensureDay(); go("today"); toast("Welcome, " + db.profile.name + "!");
@@ -232,7 +234,7 @@ function registerNew(form) {
   saveUsers(users);
   db = blankDb(profile);
   saveDb();
-  activeId = id; localStorage.setItem(ACTIVE_KEY, id);
+  activeId = id; StudyPilotStorage.setItem(ACTIVE_KEY, id);
   go("today"); toast("Registration complete — all data stays on this phone.");
 }
 
@@ -1102,12 +1104,12 @@ function init() {
   };
   $("#resetBtn").onclick = () => {
     if (!confirm("Permanently delete this user's data from this browser? Export a backup first.")) return;
-    localStorage.removeItem(dataKey(activeId));
+    StudyPilotStorage.removeItem(dataKey(activeId));
     users = users.filter(u => u.id !== activeId); saveUsers(users);
     if (users.length) switchUser(users[0].id);
-    else { activeId = null; localStorage.removeItem(ACTIVE_KEY); db = null; renderAll(); }
+    else { activeId = null; StudyPilotStorage.removeItem(ACTIVE_KEY); db = null; renderAll(); }
   };
-  $("#addUserBtn").onclick = () => { activeId = null; db = null; localStorage.removeItem(ACTIVE_KEY); renderAll(); };
+  $("#addUserBtn").onclick = () => { activeId = null; db = null; StudyPilotStorage.removeItem(ACTIVE_KEY); renderAll(); };
   $("#switchUserBtn").onclick = () => { $("#userPickerWrap").hidden = false; $("#registerFormWrap").hidden = true; go("register"); };
   $("#notifyBtn").onclick = askNotify;
 
@@ -1130,3 +1132,8 @@ async function askNotify() {
 }
 
 init();
+const storageInfo = await StudyPilotStorage.ready;
+const storageStatus = document.querySelector("#storageStatus");
+if (storageStatus) storageStatus.textContent = storageInfo.mode === "indexeddb" ? "Private on-device database: IndexedDB ✓ · no cloud sync" : "Private on-device compatibility storage · no cloud sync";
+await StudyPilotStorage.flush();
+})();
