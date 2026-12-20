@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#00c26e">
+<meta name="theme-color" content="#a11228">
 <meta name="description" content="StudyPilot — offline-first study planner for JEE 2028 Class 11 + SBTE Mechanical Semester IV. Install on your phone, no login, data stays on device.">
 <meta property="og:title" content="StudyPilot — JEE 2028 + Semester IV Planner">
 <meta property="og:description" content="Timetable, alarms, chapter tracker, test lab, doubts, mood & analytics — installable PWA that works offline.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="./app/icon-192.png" type="image/png">
 <title>StudyPilot — Download & Install</title>
 <style>
-:root{--green:#00c26e;--ink:#101315;--muted:#6b7280;--line:#e7e9ec;--bg:#f4f5f7;--amber:#f5b301}
+:root{--green:#a11228;--ink:#1c1b1f;--muted:#6b7280;--line:#efd9e0;--bg:#f9e7ec;--amber:#a11228}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Segoe UI",Roboto,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -26,7 +26,7 @@ nav{margin-left:auto;display:flex;gap:18px;align-items:center}
 nav a{font-size:13.5px;font-weight:800;color:#33383d}
 nav a:hover{color:var(--green)}
 .btn{display:inline-flex;align-items:center;gap:7px;border-radius:14px;padding:12px 20px;font-weight:900;font-size:14.5px;border:none;cursor:pointer}
-.btn-green{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(0,194,110,.32)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(161,18,40,.32)}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-soft{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
 .btn-sm{padding:9px 16px;font-size:13px;border-radius:12px}
@@ -43,9 +43,9 @@ h2{font-size:clamp(24px,3.5vw,34px);font-weight:900;letter-spacing:-.02em}
 .center{text-align:center}.center .sub{margin:6px auto 0}
 /* phone preview */
 .phone-stage{display:flex;justify-content:center;margin-top:30px;position:relative}
-.phone-frame{width:min(392px,94vw);height:min(790px,78vh);min-height:560px;background:#101315;border-radius:52px;padding:13px;box-shadow:0 34px 70px rgba(16,19,21,.35),inset 0 0 0 2px #2a2f33;position:relative}
+.phone-frame{width:min(392px,94vw);height:min(790px,78vh);min-height:560px;background:#1c1b1f;border-radius:52px;padding:13px;box-shadow:0 34px 70px rgba(16,19,21,.35),inset 0 0 0 2px #2a2f33;position:relative}
 .phone-frame iframe{width:100%;height:100%;border:0;background:var(--bg);border-radius:40px;display:block}
-.island{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:104px;height:26px;background:#101315;border-radius:999px;z-index:5;pointer-events:none}
+.island{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:104px;height:26px;background:#1c1b1f;border-radius:999px;z-index:5;pointer-events:none}
 .live-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11px;font-weight:900;padding:5px 14px;border-radius:999px;letter-spacing:.06em}
 /* features */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
@@ -64,10 +64,10 @@ h2{font-size:clamp(24px,3.5vw,34px);font-weight:900;letter-spacing:-.02em}
 .about-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:18px}
 .about-list li{list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-size:13.5px;font-weight:700}
 .about-list li::before{content:"✓";color:var(--green);font-weight:900;margin-right:9px}
-.dev{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#101315,#22302b);color:#fff;border-radius:24px;padding:26px;margin-top:24px;flex-wrap:wrap}
+.dev{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#1c1b1f,#33262b);color:#fff;border-radius:24px;padding:26px;margin-top:24px;flex-wrap:wrap}
 .dev .ava{width:64px;height:64px;border-radius:20px;background:var(--green);display:grid;place-items:center;font-weight:900;font-size:26px;flex:none}
 .dev h3{font-size:19px;font-weight:900}
-.dev p{font-size:13.5px;color:#c3ccc8;margin-top:3px}
+.dev p{font-size:13.5px;color:#ddccd2;margin-top:3px}
 .dev .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .dev .meta span{font-size:11.5px;font-weight:800;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 11px}
 .dev .links{margin-left:auto;display:flex;gap:10px}
@@ -90,6 +90,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-si
       <a href="#preview">Preview</a>
       <a href="#features">Features</a>
       <a href="#install">Install</a>
+      <a href="#download">APK</a>
       <a href="#about">About</a>
       <a href="#developer">Developer</a>
     </nav>
@@ -102,8 +103,9 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-si
   <h1>StudyPilot — <span>plan kar, padh, clear kar</span></h1>
   <p>JEE 2028 Class 11 + SBTE Mechanical Semester IV ka ek hi app: weekly timetable, alarms, chapter tracker, free test log, doubt notebook, mood care aur graphs. Koi login nahi — data sirf aapke phone me.</p>
   <div class="cta">
-    <a class="btn btn-green" href="#install">📲 Install on phone</a>
-    <a class="btn btn-dark" href="./app/">▶ Open app in browser</a>
+    <a class="btn btn-green" href="#download">⬇ Download APK</a>
+    <a class="btn btn-dark" href="#install">📲 Install as PWA</a>
+    <a class="btn btn-dark" href="./app/">▶ Open in browser</a>
   </div>
   <p class="tiny">Chrome (Android/desktop) · installable PWA · works offline after first load</p>
 </div>
@@ -158,6 +160,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-si
         <div class="step"><div><b>Backup zarur le</b><span>Settings → Download backup — phone/browser badalne se pehle.</span></div></div>
       </div>
       <p style="margin-top:14px"><a class="btn btn-dark" href="./app/">▶ Open in browser</a></p>
+    </div>
+  </div>
+</section>
+
+
+<section id="download" class="wrap center">
+  <h2>⬇ Download APK (asli Android app)</h2>
+  <p class="sub">PWA ke alawa ab seedha install hone wala APK bhi — phone layout, sirf zaruri kaam karne wale features, baby pink theme, 100% offline.</p>
+  <div class="card" style="max-width:600px;margin:20px auto;text-align:left">
+    <h3>StudyPilot.apk <span style="font-size:12px;font-weight:800;color:var(--green)">· Android 5.0+ · ~51 KB</span></h3>
+    <p style="font-size:13.5px;color:#565d64;margin-top:6px">Package <b>com.studypilot.app</b> · portrait phone layout · WebView app (JS + offline storage) · data sirf device par. PWA wala data APK me nahi chalega — Settings → Download backup leke APK me Import kar lena.</p>
+    <p style="margin-top:14px"><a class="btn btn-green" href="./StudyPilot.apk" download>⬇ Download StudyPilot.apk</a></p>
+    <div class="steps" style="margin-top:16px">
+      <div class="step"><div><b>Phone par ye page kholo aur Download dabao</b><span>File download ho jayegi (Chrome permission maange to allow karo).</span></div></div>
+      <div class="step"><div><b>File open → Install</b><span>"Install blocked" dikhe to <b>Settings → Allow from this source</b> on karo — normal Android security hai.</span></div></div>
+      <div class="step"><div><b>App khole, apna profile banao</b><span>Icon home screen par mil jayega. Update ke liye nayi APK upar wale button se — data safe rahega.</span></div></div>
     </div>
   </div>
 </section>

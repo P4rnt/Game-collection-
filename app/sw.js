@@ -1,4 +1,4 @@
-const CACHE = "studypilot-shell-v3";
+const CACHE = "studypilot-shell-v4";
 const FILES = ["./", "./index.html", "./styles.css", "./app.js", "./data.js",
   "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting())));

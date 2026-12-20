@@ -1,0 +1,9 @@
+{
+  "name": "studypilot-tools",
+  "private": true,
+  "type": "module",
+  "description": "APK build/sign helpers for StudyPilot (not part of the web app)",
+  "dependencies": {
+    "apk_sign_ts": "*"
+  }
+}
