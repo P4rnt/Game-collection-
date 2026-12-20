@@ -3,7 +3,4 @@ compatibility_date = "2026-12-20"
 [assets]
 directory = "."
 binding = "ASSETS"
-[[d1_databases]]
-binding = "DB"
-database_name = "studypilot-content"
-database_id = "60fde84d-c51a-4a01-848b-bb8825952b36"
+
