@@ -5,7 +5,7 @@ A mobile-first, installable, offline-capable study planner. The app is deliberat
 ## Included in this build
 
 - Local profile with daily JEE and college study-hour targets.
-- Daily checklist and focus-time logging.
+- Daily checklist, Pomodoro focus timer and focus-time logging.\n- Reward points based on completed study blocks, tasks, focus sessions and chapter steps.
 - Class 11 starter chapter tracker for Physics, Chemistry and Mathematics. Each chapter has lecture, notes, DPP/module, PYQ and revision steps.
 - Semester IV Mechanical subject trackers with syllabus review, unit-wise theory, problem practice, term work, practical record, viva and revision checkpoints.
 - Assignment, practical, viva, CAD/drawing, test and doubt-session task manager with priority and due dates.
@@ -46,7 +46,7 @@ A central user directory or cross-device sync would require explicit opt-in and 
 
 ## Hosting
 
-GitHub Pages workflow: `.github/workflows/pages.yml`. It attempts to enable Pages and deploy the repository root after a push to `main`.
+GitHub Pages workflow: `.github/workflows/pages.yml`. One-time setup is required: open **Repository → Settings → Pages → Build and deployment**, select **GitHub Actions** as the source, and save. The workflow then deploys the repository root after a push to `main`.
 
 Cloudflare Workers Static Assets workflow: `.github/workflows/ci.yml`. Cloudflare deployment remains opt-in and requires repository secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and repository variable `CF_DEPLOY_ENABLED=true`. Never put credentials in source code or chat.
 
