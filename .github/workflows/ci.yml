@@ -17,6 +17,7 @@ jobs:
       - run: test -s sw.js && test -s app/sw.js && test -s README.md && test -s app/icon.svg
       - run: test -s index.html && test -s app/index.html && test -s app/styles.css && test -s app/manifest.webmanifest && test -s schema.sql
       - run: test -s app/icon-192.png && test -s app/icon-512.png
+      - run: test -s StudyPilot.apk && test -s tools/build_apk.py && test -s tools/sign_apk.mjs && node --check tools/sign_apk.mjs
       - run: node -e "JSON.parse(require('fs').readFileSync('app/manifest.webmanifest','utf8')); console.log('manifest ok')"
   deploy:
     if: ${{ vars.CF_DEPLOY_ENABLED == 'true' }}

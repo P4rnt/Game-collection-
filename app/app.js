@@ -427,15 +427,15 @@ function renderCollege() {
 
 /* ---------------- More tiles ---------------- */
 const TILES = [
-  { view: "timetable", ico: "📅", name: "Timetable", sub: "Weekly plan + alarms", bg: "#e8fff4" },
-  { view: "tests", ico: "🧪", name: "Tests", sub: "Free sources + scores", bg: "#fff7e0" },
-  { view: "doubts", ico: "❓", name: "Doubts", sub: "Capture & clear", bg: "#eef4ff" },
-  { view: "tasks", ico: "✅", name: "Tasks", sub: "Assignments & lab", bg: "#f3e8ff" },
-  { view: "mood", ico: "🌈", name: "Mood room", sub: "Mental health", bg: "#ffe4f0" },
-  { view: "rewards", ico: "🏆", name: "Rewards", sub: "Points & badges", bg: "#fff0e0" },
-  { view: "analytics", ico: "📊", name: "Analytics", sub: "Graphs & gaps", bg: "#e0f7ff" },
-  { view: "resources", ico: "📚", name: "Resources", sub: "Free books & videos", bg: "#eafff5" },
-  { view: "settings", ico: "⚙️", name: "Settings", sub: "Backup & profile", bg: "#f1f3f5" }
+  { view: "timetable", ico: "📅", name: "Timetable", sub: "Weekly plan + alarms", bg: "#fdeff3" },
+  { view: "tests", ico: "🧪", name: "Tests", sub: "Free sources + scores", bg: "#f8d7df" },
+  { view: "doubts", ico: "❓", name: "Doubts", sub: "Capture & clear", bg: "#f3d9e1" },
+  { view: "tasks", ico: "✅", name: "Tasks", sub: "Assignments & lab", bg: "#fbe7ec" },
+  { view: "mood", ico: "🌈", name: "Mood room", sub: "Mental health", bg: "#f9e7ec" },
+  { view: "rewards", ico: "🏆", name: "Rewards", sub: "Points & badges", bg: "#f6e0e8" },
+  { view: "analytics", ico: "📊", name: "Analytics", sub: "Graphs & gaps", bg: "#fdeff3" },
+  { view: "resources", ico: "📚", name: "Resources", sub: "Free books & videos", bg: "#f8d7df" },
+  { view: "settings", ico: "⚙️", name: "Settings", sub: "Backup & profile", bg: "#f1e6ea" }
 ];
 function renderMore() {
   $("#moreTiles").innerHTML = TILES.map(t => `
@@ -443,10 +443,10 @@ function renderMore() {
       <span class="tile-art" style="background:${t.bg}">${t.ico}</span>
       <span class="tile-name">${t.name}</span>
     </button>`).join("") + `
-    <button class="tile wide" data-go="analytics" style="background:linear-gradient(120deg,#101315,#24352e);border:none">
-      <span class="tile-art" style="background:#00c26e">📈</span>
+    <button class="tile wide" data-go="analytics" style="background:linear-gradient(120deg,#1c1b1f,#33262b);border:none">
+      <span class="tile-art" style="background:#a11228">📈</span>
       <span class="tile-name" style="color:#fff">Today's progress report
-        <small style="color:#9fe8c9">JEE ${jeeProgress()}% · Sem IV ${semProgress()}% · streak ${streakDays()} 🔥</small></span>
+        <small style="color:#f8c8d4">JEE ${jeeProgress()}% · Sem IV ${semProgress()}% · streak ${streakDays()} 🔥</small></span>
     </button>`;
 }
 
@@ -521,12 +521,12 @@ function lineChart(vals) {
   const x = i => pad + i * (w - pad * 2) / (vals.length - 1);
   const y = v => h - pad - (v - min) / (max - min) * (h - pad * 2);
   const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
-  const dots = vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4" fill="#00c26e"/>
-    <text x="${x(i).toFixed(1)}" y="${(y(v) - 8).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#101315">${v}%</text>`).join("");
+  const dots = vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="4" fill="#a11228"/>
+    <text x="${x(i).toFixed(1)}" y="${(y(v) - 8).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#1c1b1f">${v}%</text>`).join("");
   return `<svg class="line-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Test score trend">
-    <line x1="${pad}" y1="${y(60)}" x2="${w - pad}" y2="${y(60)}" stroke="#f5b301" stroke-dasharray="4 4"/>
-    <text x="${w - pad}" y="${y(60) - 4}" text-anchor="end" font-size="8" fill="#9a7000" font-weight="800">60% target</text>
-    <polyline points="${pts}" fill="none" stroke="#00c26e" stroke-width="3" stroke-linecap="round"/>
+    <line x1="${pad}" y1="${y(60)}" x2="${w - pad}" y2="${y(60)}" stroke="#1c1b1f" stroke-dasharray="4 4"/>
+    <text x="${w - pad}" y="${y(60) - 4}" text-anchor="end" font-size="8" fill="#7c0e1f" font-weight="800">60% target</text>
+    <polyline points="${pts}" fill="none" stroke="#a11228" stroke-width="3" stroke-linecap="round"/>
     ${dots}</svg>`;
 }
 
@@ -549,7 +549,7 @@ function renderDoubts() {
         <textarea rows="2" data-dnote="${esc(d.id)}" placeholder="Explain it in your own words…">${esc(d.note || "")}</textarea></label>
       <div class="pill-row">
         <button class="link-pill soft" data-dsession="${esc(d.id)}">📌 Ask in Sunday session</button>
-        <button class="link-pill" style="background:#fdecec;color:#ef4444" data-ddel="${esc(d.id)}">Delete</button>
+        <button class="link-pill" style="background:#fbe7ec;color:#a11228" data-ddel="${esc(d.id)}">Delete</button>
       </div>
     </article>`).join("") : `<div class="empty-state">No doubts here. Capture one the moment it appears.</div>`;
   $$("#doubtList [data-doubt]").forEach(el => el.onchange = () => {

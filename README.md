@@ -54,17 +54,35 @@ Confirm the 2026–27 session notice, unit distribution and college exam timetab
 
 ## Install on Android
 
-1. Open the site in Chrome on Android.
-2. Menu (⋮) → **Add to Home screen** / **Install app** → StudyPilot installs with its own icon, splash and full-screen layout.
-3. It works offline after the first load; data is kept on the phone.
+Two ways — pick either:
+
+**A) APK (recommended):** download **`StudyPilot.apk`** from the site's Download section (or repo root), open the file on the phone, allow "Install from this source" if asked, and install. It opens straight into the phone layout, portrait, fully offline. Package `com.studypilot.app`, Android 5.0+ (minSdk 21), signed v1+v2+v3 (self-signed key in `tools/signing/` — keep it to install updates over existing installs).
+
+**B) PWA:** open the site in Chrome on Android → Menu (⋮) → **Add to Home screen** / **Install app**. Works offline after the first load.
+
+Note: APK and PWA keep data in separate storage — after switching, use **Settings → Download backup** in the old one and **Import** in the new one.
+
+## Theme
+
+The whole UI is recolored to **baby pink** (`#f9e7ec` backgrounds), **light black** (`#1c1b1f` ink/cards) and **deep red** (`#a11228` primary, `#7c0e1f` dark). Mood/test data-viz colors are kept only where distinct hues aid reading charts.
 
 ## Hosting / CI
 
 - **GitHub Pages** — `.github/workflows/pages.yml` deploys the repo root on push to `main`. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 - **Cloudflare Workers** — `.github/workflows/ci.yml` validates JS/syntax on every push and deploys only if `CF_DEPLOY_ENABLED=true` with `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` secrets. Never put credentials in source or chat.
 
+### Rebuilding the APK (no Android SDK needed)
+
+```bash
+python3 tools/build_apk.py     # binary AXML manifest + hand-written DEX + assets -> tools/build/
+npm install                    # apk_sign_ts (signer)
+node tools/sign_apk.mjs        # v1+v2+v3 sign -> StudyPilot.apk
+```
+
+`tools/build_apk.py` generates `tools/signing/{key,cert}.pem` on first run (committed so future builds sign with the same key). Validated with aapt2 (`dump badging`) and androguard (DEX disassembly).
+
 ## Known limitations
 
 - Alarms/notifications are **best-effort**: browsers/Android can suspend background apps, so mirror critical alarms in the phone's Clock app.
-- This is an installable PWA, not a signed APK (no Play Store signing here). It behaves like a native app: standalone window, bottom nav, offline shell.
+- `StudyPilot.apk` is self-signed (not Play Store) — sideload it; Android will ask to allow unknown sources. The PWA path remains available for browsers.
 - Content is a planner + resource directory, not a video/question-bank host — lectures come from your PW batch and YouTube one-shots.
