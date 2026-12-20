@@ -49,8 +49,8 @@ Confirm the 2026–27 session notice, unit distribution and college exam timetab
 ## Privacy and data safety
 
 - No account, login or analytics. The "registered users" list lives in this browser's IndexedDB on this device only.
-- Nothing personal is sent to any server. IndexedDB is the primary local database; browser localStorage is used only as a compatibility fallback if IndexedDB is unavailable. No database binding, API endpoint or server-side student table exists. Hosting serves static files only.
-- Clearing app/browser data, uninstalling the APK, or using another browser/device can remove or separate the data — use **Settings → Download backup** regularly. APK and PWA have separate local databases.
+- Nothing personal is sent to any server. IndexedDB is the primary local database; browser localStorage is used only as a compatibility fallback if IndexedDB is unavailable. No database binding, API endpoint, server-side student table or remote student database schema exists. Hosting serves static files only.
+- Clearing app/browser data, uninstalling the APK, or using another browser/device can remove or separate the data — use **Settings → Download backup** regularly. APK and PWA have separate local databases. The database is not encrypted by the app; protect it with your Android screen lock and do not share an unlocked device.
 
 ## Install on Android
 
