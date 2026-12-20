@@ -1,0 +1,44 @@
+name: Build and publish StudyPilot Android APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "tools/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/apk.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: python -m pip install --upgrade pip cryptography
+      - run: npm ci
+      - run: python tools/build_apk.py
+      - run: node tools/sign_apk.mjs
+      - run: test -s StudyPilot.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StudyPilot-Android-APK
+          path: StudyPilot.apk
+          if-no-files-found: error
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: studypilot-build-${{ github.run_number }}
+          name: StudyPilot Android build ${{ github.run_number }}
+          files: StudyPilot.apk
+          make_latest: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
