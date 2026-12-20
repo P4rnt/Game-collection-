@@ -1,1 +1,1 @@
-{"name":"StudyPilot JEE 2028 + Semester IV","short_name":"StudyPilot","start_url":"./","display":"standalone","background_color":"#101a16","theme_color":"#17231e"}
+{"name":"StudyPilot — JEE 2028 + Semester IV","short_name":"StudyPilot","description":"Offline-first JEE and SBTE Mechanical Semester IV study planner.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait-primary","background_color":"#101914","theme_color":"#17231e","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
