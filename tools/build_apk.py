@@ -283,7 +283,7 @@ def _build_dex():
     descriptors = {
         "Landroid/app/Activity;", "Landroid/content/Context;", "Landroid/os/Bundle;",
         "Landroid/view/View;", "Landroid/webkit/WebSettings;", "Landroid/webkit/WebView;",
-        "Lcom/studypilot/MainActivity;", "Ljava/lang/String;", "V", "Z",
+        "Lcom/studypilot/app/MainActivity;", "Ljava/lang/String;", "V", "Z",
     }
     proto_strs = {
         "()Landroid/webkit/WebSettings;", "(Landroid/content/Context;)V",
@@ -417,7 +417,7 @@ def _build_dex():
     for m in method_defs:
         # method_id_item = { ushort class_idx; ushort proto_idx; uint name_idx }
         method_blob += struct.pack("<HHI", T(m[0]), pidx[m[2]], sidx[m[1]])
-    class_def = struct.pack("<IIIIIIII", T("Lcom/studypilot/MainActivity;"),
+    class_def = struct.pack("<IIIIIIII", T("Lcom/studypilot/app/MainActivity;"),
                             0x0011, T("Landroid/app/Activity;"), 0,
                             NO_NS, 0, class_data_off, 0)
 
@@ -481,7 +481,7 @@ def verify_dex(dex):
             shift += 7
         end = dex.index(b"\x00", p)
         strs.append(dex[p:end].decode("utf-8"))
-    assert "Lcom/studypilot/MainActivity;" in strs
+    assert "Lcom/studypilot/app/MainActivity;" in strs
     assert "file:///android_asset/index.html" in strs
     # sorted check
     assert strs == sorted(strs), "string_ids not sorted"
