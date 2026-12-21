@@ -119,6 +119,7 @@ const PARENT_VIEW = {
   mood: "more", rewards: "more", analytics: "more", resources: "more", settings: "more"
 };
 let activeView = "today";
+let setupStarted = false;
 
 function go(view) {
   activeView = view;
@@ -197,7 +198,13 @@ function stats() {
 /* ---------------- registration ---------------- */
 function renderRegister() {
   const hasUsers = users.length > 0;
-  $("#registerFormWrap").hidden = hasUsers;
+  $("#welcomeTitle").textContent = hasUsers ? "Welcome back." : "One clear plan for JEE + college.";
+  $("#welcomeIntro").textContent = hasUsers
+    ? "Choose your study profile to pick up where you left off, or create a new plan."
+    : "Know what to study today, keep deadlines in sight, and build progress one small block at a time.";
+  $("#welcomeBenefits").hidden = hasUsers;
+  $("#startSetup").textContent = hasUsers ? "Create another profile →" : "Make my study plan →";
+  $("#registerFormWrap").hidden = hasUsers || !setupStarted;
   $("#userPickerWrap").hidden = !hasUsers;
   if (!$("#regStartDate").value) $("#regStartDate").value = localDate();
   if (!hasUsers) return;
@@ -927,7 +934,15 @@ function init() {
 
   // register
   $("#registerForm").onsubmit = e => { e.preventDefault(); registerNew(e.target); };
-  $("#showRegister").onclick = () => { $("#registerFormWrap").hidden = false; $("#userPickerWrap").hidden = true; };
+  const openRegisterForm = () => {
+    setupStarted = true;
+    $("#registerFormWrap").hidden = false;
+    $("#userPickerWrap").hidden = true;
+    $("#registerFormWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#registerForm").elements.name.focus({ preventScroll: true });
+  };
+  $("#startSetup").onclick = openRegisterForm;
+  $("#showRegister").onclick = openRegisterForm;
 
   // fab + quick actions
   $("#fabBtn").onclick = () => $("#quickDialog").showModal();

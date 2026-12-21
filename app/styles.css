@@ -320,9 +320,20 @@ dialog form,.dialog-body{padding:14px 16px 18px;display:flex;flex-direction:colu
 .res-item a{font-weight:800;font-size:12px;word-break:break-all}
 
 /* register / picker */
-.register-hero{background:linear-gradient(140deg,#a11228,#d4586f);border-radius:26px;padding:24px 20px;color:#fff}
-.register-hero h2{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
-.register-hero p{font-size:13px;opacity:.92;margin-top:6px}
+.register-hero{background:linear-gradient(140deg,#1c1b1f,#5b1727);border-radius:26px;padding:24px 20px;color:#fff;box-shadow:0 12px 30px rgba(28,27,31,.16)}
+.register-hero h2{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.register-hero > p:not(.eyebrow){font-size:14px;opacity:.92;margin-top:8px}
+.welcome-benefits{display:grid;gap:8px;margin-top:18px}
+.welcome-benefit{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(255,255,255,.08)}
+.welcome-benefit>span:first-child{width:24px;height:24px;display:grid;place-items:center;flex:none;border-radius:8px;background:#f8c8d4;color:#7c0e1f;font-weight:900}
+.welcome-benefit b,.welcome-benefit small{display:block}
+.welcome-benefit b{font-size:13px}
+.welcome-benefit small{margin-top:1px;color:#f4dce3;font-size:11px}
+.register-hero .welcome-trust{font-size:11px;margin:14px 0 10px;color:#f4dce3}
+.button-light{background:#fff;color:#7c0e1f}
+.setup-details{border-top:1px solid var(--line);padding-top:12px}
+.setup-details summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:800;padding:4px 0 10px}
+.setup-details[open] .form-grid{gap:10px}
 .user-list{display:flex;flex-direction:column;gap:10px}
 .user-card{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);
   border-radius:18px;padding:14px;box-shadow:var(--shadow);width:100%;text-align:left}
@@ -394,6 +405,10 @@ dialog form,.dialog-body{padding:14px 16px 18px;display:flex;flex-direction:colu
   .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   .countdowns{max-width:560px}
   #view-register{max-width:680px;margin:0 auto}
+  .register-hero{padding:30px}
+  .welcome-benefits{grid-template-columns:repeat(3,1fr)}
+  .welcome-benefit{flex-direction:column}
+  .register-hero h2{font-size:36px}
   .quick-form,.inline-form{max-width:760px}
   #toast{bottom:26px}
   .app-footer{padding-top:18px}

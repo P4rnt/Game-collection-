@@ -8,7 +8,7 @@ A Class 11 student starting JEE prep from zero in December 2026 while simultaneo
 
 ## Included in this build
 
-- **Registration page** — multiple local profiles ("registered users on this device"); each user's data stays in that browser on that phone.
+- **Welcome & registration** — a clear first-time explanation of the daily plan, JEE + semester tracking, and on-device privacy, followed by a short profile setup with optional date customization. Multiple local profiles are supported.
 - **Today** — countdown cards (PW batch expiry, Sem IV exam, JEE 2028), daily checklist generated from the timetable, streak, reward points, Pomodoro focus timer + focus logging, quick doubt capture, deadlines, quick mood check-in.
 - **Timetable & alarms** — editable weekly timetable (Mon–Sun slots with type: JEE / college / revision / test / doubt), recommended template, multiple study alarms with day selection and ringing (in-app, best-effort) plus guidance to mirror alarms in the system Clock app.
 - **JEE roadmap** — 6-month first-pass plan (20 Dec 2026 → 15 May 2027), month-by-month chapter targets, weekly non-negotiable minimums, Day-0/1/7/21 notes-vs-questions-vs-revision rules, and a 45-chapter Class 11 tracker (Physics/Chemistry/Maths) with 5 steps per chapter: PW lecture, notes, DPP/module, PYQ, revision — plus one-click YouTube one-shot searches per chapter.

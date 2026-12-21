@@ -37,15 +37,22 @@
 <!-- ============ REGISTER / PROFILE PICKER ============ -->
 <section id="view-register" class="view content">
   <div class="register-hero">
-    <p class="eyebrow" style="color:#ffeef2">STUDY SYSTEM · 100% ON YOUR PHONE</p>
-    <h2>StudyPilot</h2>
-    <p>JEE 2028 Class 11 + Semester IV (SBTE Mechanical) — timetable, alarms, tests, doubts, mood &amp; rewards. No login, no cloud: everything stays on this device.</p>
+    <p class="eyebrow" style="color:#ffeef2">A CALMER WAY TO STUDY</p>
+    <h2 id="welcomeTitle">One clear plan for JEE + college.</h2>
+    <p id="welcomeIntro">Know what to study today, keep deadlines in sight, and build progress one small block at a time.</p>
+    <div class="welcome-benefits" id="welcomeBenefits">
+      <div class="welcome-benefit"><span aria-hidden="true">✓</span><span><b>Know your next step</b><small>A daily checklist made from your study plan.</small></span></div>
+      <div class="welcome-benefit"><span aria-hidden="true">◷</span><span><b>Keep both goals together</b><small>JEE prep and semester work in one place.</small></span></div>
+      <div class="welcome-benefit"><span aria-hidden="true">↗</span><span><b>See your progress grow</b><small>Focus time, chapters, tasks and doubts at a glance.</small></span></div>
+    </div>
+    <p class="welcome-trust">No account or cloud sync · your study records stay on this phone</p>
+    <button type="button" class="button button-light full" id="startSetup">Make my study plan <span aria-hidden="true">→</span></button>
   </div>
   <div id="registerFormWrap" hidden>
     <section class="panel">
-      <div class="panel-head"><h3>Create your profile</h3><span class="badge">Step 1 of 1</span></div>
+      <div class="panel-head"><div><p class="eyebrow">ABOUT A MINUTE</p><h3>Let’s make it yours</h3></div><span class="badge">Step 1 of 1</span></div>
       <form id="registerForm" class="form-grid">
-        <label>Your name<input name="name" required maxlength="40" placeholder="e.g. Rahul" autocomplete="name"></label>
+        <label>Your name<input name="name" required maxlength="40" placeholder="What should we call you?" autocomplete="name"></label>
         <label>College name (optional)<input name="college" maxlength="60" placeholder="e.g. Polytechnic Patna"></label>
         <label>Daily JEE target<select name="jeeHours">
           <option value="3">3 hours/day</option><option value="4" selected>4 hours/day</option>
@@ -53,15 +60,20 @@
         <label>Daily college-work target<select name="collegeHours">
           <option value="1">1 hour/day</option><option value="2" selected>2 hours/day</option>
           <option value="3">3 hours/day</option><option value="4">4 hours/day</option></select></label>
-        <label>Start date<input type="date" name="startDate" id="regStartDate" required></label>
-        <label>PW batch expiry (from your PW app)<input type="date" name="pwExpiry" value="2027-05-31"></label>
-        <label>Semester IV exam start (expected)<input type="date" name="semExam" value="2027-06-01"></label>
-        <label>JEE attempt year<select name="jeeExam">
-          <option value="2028-01-20" selected>JEE Main 2028 — Session 1 (tentative Jan 2028)</option>
-          <option value="2027-01-20">JEE Main 2027 — Session 1 (Jan 2027)</option></select></label>
-        <button class="button button-green full">Register &amp; start →</button>
+        <details class="setup-details">
+          <summary>Adjust dates (optional)</summary>
+          <div class="form-grid">
+            <label>Plan start date<input type="date" name="startDate" id="regStartDate" required></label>
+            <label>PW batch expiry<input type="date" name="pwExpiry" value="2027-05-31"></label>
+            <label>Semester IV exam start<input type="date" name="semExam" value="2027-06-01"></label>
+            <label>JEE attempt year<select name="jeeExam">
+              <option value="2028-01-20" selected>JEE Main 2028 — Session 1 (tentative Jan 2028)</option>
+              <option value="2027-01-20">JEE Main 2027 — Session 1 (Jan 2027)</option></select></label>
+          </div>
+        </details>
+        <button class="button button-green full">Create my free plan →</button>
       </form>
-      <p class="muted" style="margin-top:8px">Saved only in this browser on this phone. Use Settings → Download backup to keep a copy.</p>
+      <p class="muted" style="margin-top:8px">Your name and study plan are saved only on this phone. You can change your goals later.</p>
     </section>
   </div>
   <div id="userPickerWrap" hidden>
